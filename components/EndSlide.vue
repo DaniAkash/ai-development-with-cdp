@@ -2,6 +2,7 @@
     <div class="end-slide">
         <div class="end-grid-bg"></div>
         <div class="end-noise"></div>
+        <SpinningGlobe />
 
         <div class="end-layout">
             <header class="end-header">
