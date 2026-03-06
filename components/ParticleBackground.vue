@@ -57,16 +57,18 @@ onMounted(() => {
       if (this.age >= this.life || this.x < -50 || this.x > width + 50 || this.y < -50 || this.y > height + 50) this.reset()
     }
     draw() {
+      ctx.shadowBlur = 0
+      ctx.shadowColor = 'transparent'
       ctx.beginPath()
       ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2)
       ctx.fillStyle = this.colorBase + this.alpha + ')'
       if (this.colorBase.includes('51, 255, 119')) {
-        ctx.shadowBlur = 8
-        ctx.shadowColor = 'rgba(51, 255, 119, 0.4)'
-      } else {
-        ctx.shadowBlur = 0
+        ctx.shadowBlur = 6
+        ctx.shadowColor = 'rgba(51, 255, 119, 0.3)'
       }
       ctx.fill()
+      ctx.shadowBlur = 0
+      ctx.shadowColor = 'transparent'
     }
   }
 
@@ -78,15 +80,14 @@ onMounted(() => {
   }
 
   function animate() {
-    ctx.fillStyle = 'rgba(10, 10, 15, 0.15)'
+    // Full clear to prevent color accumulation
+    ctx.clearRect(0, 0, width, height)
+    ctx.fillStyle = 'rgba(10, 10, 15, 1)'
     ctx.fillRect(0, 0, width, height)
+
+    // Draw particles
     particles.forEach(p => { p.update(); p.draw() })
-    const gradient = ctx.createRadialGradient(width / 2, height / 2, 0, width / 2, height / 2, width * 0.5)
-    gradient.addColorStop(0, 'rgba(51, 255, 119, 0.02)')
-    gradient.addColorStop(0.5, 'rgba(10, 10, 15, 0.0)')
-    gradient.addColorStop(1, 'rgba(0,0,0,0)')
-    ctx.fillStyle = gradient
-    ctx.fillRect(0, 0, width, height)
+
     animId = requestAnimationFrame(animate)
   }
 

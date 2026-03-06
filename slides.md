@@ -484,22 +484,10 @@ This is where the magic happens.
 -->
 
 ---
-layout: center
-class: noise-overlay
+layout: none
 ---
 
-<div style="text-align: center; position: relative;">
-  <ParticleBackground />
-  <div style="position: relative; z-index: 10;">
-    <h1 style="font-size: 3em; margin-bottom: 16px;">Thank You</h1>
-    <p style="color: #33ff77; font-family: 'JetBrains Mono', monospace; font-size: 0.95em; letter-spacing: 1px;">
-      [ SESSION_COMPLETE ]
-    </p>
-    <div style="margin-top: 40px; display: flex; gap: 24px; justify-content: center;">
-      <span class="badge">@DaniAkash</span>
-    </div>
-  </div>
-</div>
+<EndSlide />
 
 <!--
 Thanks for attending! Let's connect and build amazing things with AI and the browser.
