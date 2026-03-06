@@ -101,7 +101,7 @@ class: grid-bg noise-overlay crosshair-frame
 
 <div v-click style="margin-bottom: 24px;">
   <p style="font-size: 1.05em; line-height: 1.7; max-width: 600px;">
-    Building tools that bridge the gap between AI agents and the real browser. Passionate about developer experience and automation.
+    Building tools that bridge the gap between AI agents and the real browser. Also, making life better with human friendly AI products.
   </p>
 </div>
 
@@ -121,18 +121,16 @@ class: grid-bg noise-overlay crosshair-frame
 <div style="margin-top: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px;">
 
 <div v-click class="project-card">
-  <div class="project-number">01</div>
-  <h3>Project One</h3>
+  <div class="project-icon"><img src="/icons/browseros.svg" alt="BrowserOS" /></div>
   <p style="color: #999; font-size: 0.9em; margin-top: 8px;">
-    Building AI-powered development tools that understand and interact with web applications through the browser.
+    The Open Source Agentic Browser
   </p>
 </div>
 
 <div v-click class="project-card">
-  <div class="project-number">02</div>
-  <h3>Project Two</h3>
+  <div class="project-icon"><img src="/icons/inaily.png" alt="Inaily" /></div>
   <p style="color: #999; font-size: 0.9em; margin-top: 8px;">
-    Creating seamless integrations between AI coding agents and browser automation protocols.
+    Meet the right people at every event
   </p>
 </div>
 
@@ -145,15 +143,12 @@ class: grid-bg noise-overlay crosshair-frame
   background: rgba(255,255,255,0.02);
   position: relative;
 }
-.project-number {
-  font-family: 'Outfit', sans-serif;
-  font-size: 3em;
-  font-weight: 900;
-  color: rgba(51, 255, 119, 0.12);
-  position: absolute;
-  top: 12px;
-  right: 20px;
-  line-height: 1;
+.project-icon {
+  margin-bottom: 16px;
+}
+.project-icon img {
+  height: 40px;
+  width: auto;
 }
 </style>
 
