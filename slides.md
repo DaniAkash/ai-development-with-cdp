@@ -1,637 +1,506 @@
 ---
-# try also 'default' to start simple
-theme: seriph
-# random image from a curated Unsplash collection by Anthony
-# like them? see https://unsplash.com/collections/94734566/slidev
-background: https://cover.sli.dev
-# some information about your slides (markdown enabled)
-title: Welcome to Slidev
-info: |
-  ## Slidev Starter Template
-  Presentation slides for developers.
-
-  Learn more at [Sli.dev](https://sli.dev)
-# apply UnoCSS classes to the current slide
-class: text-center
-# https://sli.dev/features/drawing
+theme: default
+title: AI Driven Web Development with CDP
+author: Dani Akash
+colorSchema: dark
+transition: slide-left
+fonts:
+  sans: Outfit
+  mono: JetBrains Mono
 drawings:
   persist: false
-# slide transition: https://sli.dev/guide/animations.html#slide-transitions
-transition: slide-left
-# enable Comark Syntax: https://comark.dev/syntax/markdown
-comark: true
-# duration of the presentation
 duration: 35min
 ---
 
-# Welcome to Slidev
+<!-- SLIDE 1: COVER -->
 
-Presentation slides for developers
-
-<div @click="$slidev.nav.next" class="mt-12 py-1" hover:bg="white op-10">
-  Press Space for next page <carbon:arrow-right />
+<div class="cover-slide noise-overlay">
+  <ParticleBackground />
+  <div class="cover-content crosshair-frame">
+    <div class="cover-meta">
+      <span class="badge">LIVE</span>
+      <span class="status-dot" style="margin-left: 12px;"></span>
+    </div>
+    <h1 class="cover-title">
+      AI Driven<br/>Web Development
+    </h1>
+    <p class="cover-subtitle">with Chrome DevTools Protocol</p>
+    <div class="cover-footer-data">
+      <span class="data-label">SESSION</span>
+      <span class="data-value" style="margin-left: 8px;">ACTIVE</span>
+      <span style="margin: 0 16px; color: rgba(255,255,255,0.1);">|</span>
+      <span class="data-label">PROTOCOL</span>
+      <span class="data-value" style="margin-left: 8px;">CDP v1.3</span>
+    </div>
+  </div>
 </div>
-
-<div class="abs-br m-6 text-xl">
-  <button @click="$slidev.nav.openInEditor()" title="Open in Editor" class="slidev-icon-btn">
-    <carbon:edit />
-  </button>
-  <a href="https://github.com/slidevjs/slidev" target="_blank" class="slidev-icon-btn">
-    <carbon:logo-github />
-  </a>
-</div>
-
-<!--
-The last comment block of each slide will be treated as slide notes. It will be visible and editable in Presenter Mode along with the slide. [Read more in the docs](https://sli.dev/guide/syntax.html#notes)
--->
-
----
-transition: fade-out
----
-
-# What is Slidev?
-
-Slidev is a slides maker and presenter designed for developers, consist of the following features
-
-- 📝 **Text-based** - focus on the content with Markdown, and then style them later
-- 🎨 **Themable** - themes can be shared and re-used as npm packages
-- 🧑‍💻 **Developer Friendly** - code highlighting, live coding with autocompletion
-- 🤹 **Interactive** - embed Vue components to enhance your expressions
-- 🎥 **Recording** - built-in recording and camera view
-- 📤 **Portable** - export to PDF, PPTX, PNGs, or even a hostable SPA
-- 🛠 **Hackable** - virtually anything that's possible on a webpage is possible in Slidev
-<br>
-<br>
-
-Read more about [Why Slidev?](https://sli.dev/guide/why)
-
-<!--
-You can have `style` tag in markdown to override the style for the current page.
-Learn more: https://sli.dev/features/slide-scope-style
--->
 
 <style>
-h1 {
-  background-color: #2B90B6;
-  background-image: linear-gradient(45deg, #4EC5D4 10%, #146b8c 20%);
-  background-size: 100%;
-  -webkit-background-clip: text;
-  -moz-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  -moz-text-fill-color: transparent;
+.cover-slide {
+  position: absolute;
+  inset: 0;
+  background: #0a0a0f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.cover-content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 60px;
+}
+.cover-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 40px;
+}
+.cover-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 4.2em;
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  margin: 0;
+}
+.cover-subtitle {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.1em;
+  color: #33ff77;
+  margin-top: 16px;
+  letter-spacing: 2px;
+}
+.cover-footer-data {
+  margin-top: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 </style>
 
 <!--
-Here is another comment.
+Welcome everyone! Today we're going to explore how Chrome DevTools Protocol can supercharge your AI-driven development workflow.
 -->
 
 ---
-transition: slide-up
-level: 2
+layout: default
+class: grid-bg noise-overlay crosshair-frame
 ---
 
-# Navigation
+# About Me
 
-Hover on the bottom-left corner to see the navigation's controls panel, [learn more](https://sli.dev/guide/ui#navigation-bar)
+<div style="margin-top: 40px;">
 
-## Keyboard Shortcuts
+<div v-click style="margin-bottom: 32px;">
+  <h3 style="margin-bottom: 8px;">Dani Akash</h3>
+  <p style="color: #888; font-size: 0.95em;">Software Engineer & AI Enthusiast</p>
+</div>
 
-|                                                     |                             |
-| --------------------------------------------------- | --------------------------- |
-| <kbd>right</kbd> / <kbd>space</kbd>                 | next animation or slide     |
-| <kbd>left</kbd>  / <kbd>shift</kbd><kbd>space</kbd> | previous animation or slide |
-| <kbd>up</kbd>                                       | previous slide              |
-| <kbd>down</kbd>                                     | next slide                  |
+<div v-click style="margin-bottom: 24px;">
+  <p style="font-size: 1.05em; line-height: 1.7; max-width: 600px;">
+    Building tools that bridge the gap between AI agents and the real browser. Passionate about developer experience and automation.
+  </p>
+</div>
 
-<!-- https://sli.dev/guide/animations.html#click-animation -->
-<img
-  v-click
-  class="absolute -bottom-9 -left-7 w-80 opacity-50"
-  src="https://sli.dev/assets/arrow-bottom-left.svg"
-  alt=""
-/>
-<p v-after class="absolute bottom-23 left-45 opacity-30 transform -rotate-10">Here!</p>
+</div>
 
----
-layout: two-cols
-layoutClass: gap-16
----
-
-# Table of contents
-
-You can use the `Toc` component to generate a table of contents for your slides:
-
-```html
-<Toc minDepth="1" maxDepth="1" />
-```
-
-The title will be inferred from your slide content, or you can override it with `title` and `level` in your frontmatter.
-
-::right::
-
-<Toc text-sm minDepth="1" maxDepth="2" />
+<!--
+Quick intro about myself before we dive into the technical content.
+-->
 
 ---
-layout: image-right
-image: https://cover.sli.dev
+layout: default
+class: grid-bg noise-overlay crosshair-frame
 ---
 
-# Code
+# My Work
 
-Use code snippets and get the highlighting directly, and even types hover!
+<div style="margin-top: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px;">
 
-```ts [filename-example.ts] {all|4|6|6-7|9|all} twoslash
-// TwoSlash enables TypeScript hover information
-// and errors in markdown code blocks
-// More at https://shiki.style/packages/twoslash
-import { computed, ref } from 'vue'
+<div v-click class="project-card">
+  <div class="project-number">01</div>
+  <h3>Project One</h3>
+  <p style="color: #999; font-size: 0.9em; margin-top: 8px;">
+    Building AI-powered development tools that understand and interact with web applications through the browser.
+  </p>
+</div>
 
-const count = ref(0)
-const doubled = computed(() => count.value * 2)
+<div v-click class="project-card">
+  <div class="project-number">02</div>
+  <h3>Project Two</h3>
+  <p style="color: #999; font-size: 0.9em; margin-top: 8px;">
+    Creating seamless integrations between AI coding agents and browser automation protocols.
+  </p>
+</div>
 
-doubled.value = 2
-```
+</div>
 
-<arrow v-click="[4, 5]" x1="350" y1="310" x2="195" y2="342" color="#953" width="2" arrowSize="1" />
-
-<!-- This allow you to embed external code blocks -->
-<<< @/snippets/external.ts#snippet
-
-<!-- Footer -->
-
-[Learn more](https://sli.dev/features/line-highlighting)
-
-<!-- Inline style -->
 <style>
-.footnotes-sep {
-  @apply mt-5 opacity-10;
+.project-card {
+  padding: 28px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.02);
+  position: relative;
 }
-.footnotes {
-  @apply text-sm opacity-75;
-}
-.footnote-backref {
-  display: none;
+.project-number {
+  font-family: 'Outfit', sans-serif;
+  font-size: 3em;
+  font-weight: 900;
+  color: rgba(51, 255, 119, 0.12);
+  position: absolute;
+  top: 12px;
+  right: 20px;
+  line-height: 1;
 }
 </style>
 
 <!--
-Notes can also sync with clicks
-
-[click] This will be highlighted after the first click
-
-[click] Highlighted with `count = ref(0)`
-
-[click:3] Last click (skip two clicks)
+Two projects that are central to what I do - both involve connecting AI with the browser.
 -->
 
 ---
-level: 2
+layout: default
+class: grid-bg noise-overlay crosshair-frame
 ---
 
-# Shiki Magic Move
+# Fun Questions
 
-Powered by [shiki-magic-move](https://shiki-magic-move.netlify.app/), Slidev supports animations across multiple code snippets.
+<div style="margin-top: 24px;">
 
-Add multiple code blocks and wrap them with <code>````md magic-move</code> (four backticks) to enable the magic move. For example:
+<ul class="question-list">
+  <li v-click>Who is currently using AI agents to code?</li>
+  <li v-click>Who can <span style="color: #ff8c69; font-weight: 700;">only</span> code with AI agents?</li>
+  <li v-click>Who thinks they make development <span style="color: #ff8c69; font-weight: 700;">harder</span>?</li>
+  <li v-click>Anyone using it to <span style="color: #33ff77; font-weight: 700;">design</span>?</li>
+</ul>
 
-````md magic-move {lines: true}
-```ts {*|2|*}
-// step 1
-const author = reactive({
-  name: 'John Doe',
-  books: [
-    'Vue 2 - Advanced Guide',
-    'Vue 3 - Basic Guide',
-    'Vue 4 - The Mystery'
-  ]
-})
-```
+</div>
 
-```ts {*|1-2|3-4|3-4,8}
-// step 2
-export default {
-  data() {
-    return {
-      author: {
-        name: 'John Doe',
-        books: [
-          'Vue 2 - Advanced Guide',
-          'Vue 3 - Basic Guide',
-          'Vue 4 - The Mystery'
-        ]
+<div v-click style="margin-top: 40px; padding: 16px 24px; border-left: 2px solid #33ff77; background: rgba(51, 255, 119, 0.04);">
+  <p style="font-size: 0.95em; color: #ccc;">
+    No matter where you are on this spectrum, what we'll cover today will level up your workflow.
+  </p>
+</div>
+
+<!--
+Let's get a feel for the room. Raise your hands!
+
+[click] Who uses AI agents?
+[click] Who can only code with them?
+[click] Who thinks they're harder?
+[click] Anyone designing with AI?
+[click] Great - today's talk helps everyone here.
+-->
+
+---
+layout: center
+class: grid-bg noise-overlay
+---
+
+<div style="text-align: center;">
+  <p class="data-label" style="margin-bottom: 16px; font-size: 13px;">NEXT UP</p>
+  <h1 style="font-size: 2.8em; margin-bottom: 16px;">MCPs & Skills</h1>
+  <p style="color: #888; font-size: 1.1em;">Who likes using MCPs and Skills<br/>in your agents?</p>
+</div>
+
+<!--
+Transition to the core technical content. MCPs and Skills are the building blocks of what we're going to explore.
+-->
+
+---
+layout: default
+class: grid-bg noise-overlay crosshair-frame
+---
+
+# What's an MCP?
+
+<SignalWave />
+
+<div style="position: relative; z-index: 10; margin-top: 20px;">
+
+<div v-click style="padding: 20px 28px; border: 1px solid rgba(51, 255, 119, 0.2); background: rgba(51, 255, 119, 0.04); margin-bottom: 32px;">
+  <p style="font-size: 1.2em; font-weight: 500;">
+    A way to let agents know <span style="color: #33ff77; font-weight: 700;">what tools are available</span> for it to use
+  </p>
+</div>
+
+<div v-click style="display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; margin-top: 32px;">
+  <div class="flow-box"><span style="color: #ff8c69;">AI Agent</span></div>
+  <span class="flow-arrow">&larr;&rarr;</span>
+  <div class="flow-box"><span style="color: #33ff77;">MCP Server</span></div>
+  <span class="flow-arrow">&larr;&rarr;</span>
+  <div class="flow-box"><span style="color: #e0e0e0;">Browser / Tools</span></div>
+</div>
+
+</div>
+
+<!--
+MCP stands for Model Context Protocol. Think of it as the bridge that tells your AI agent what it can interact with.
+
+[click] Simple definition - it's a tool discovery mechanism.
+
+[click] Here's the flow: Agent talks to MCP server, which connects to actual tools like the browser.
+-->
+
+---
+layout: default
+class: grid-bg noise-overlay crosshair-frame
+---
+
+# What's a Skill?
+
+<div style="margin-top: 28px;">
+
+<div v-click style="padding: 20px 28px; border: 1px solid rgba(255, 140, 105, 0.2); background: rgba(255, 140, 105, 0.04); margin-bottom: 36px;">
+  <p style="font-size: 1.2em; font-weight: 500;">
+    A way to let the agent know <span style="color: #ff8c69; font-weight: 700;">how to effectively use</span> a tool
+  </p>
+</div>
+
+<div v-click style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px;">
+
+  <div style="padding: 24px; border: 1px solid rgba(51, 255, 119, 0.15); text-align: center;">
+    <p class="data-label" style="margin-bottom: 12px;">MCP</p>
+    <p style="font-size: 1.4em; font-weight: 700; color: #33ff77;">"What tools exist"</p>
+    <p style="color: #666; font-size: 0.85em; margin-top: 8px;">Tool discovery & availability</p>
+  </div>
+
+  <div style="padding: 24px; border: 1px solid rgba(255, 140, 105, 0.15); text-align: center;">
+    <p class="data-label" style="margin-bottom: 12px;">SKILL</p>
+    <p style="font-size: 1.4em; font-weight: 700; color: #ff8c69;">"How to use them"</p>
+    <p style="color: #666; font-size: 0.85em; margin-top: 8px;">Usage patterns & best practices</p>
+  </div>
+
+</div>
+
+</div>
+
+<!--
+If MCP tells the agent WHAT tools exist, Skills tell it HOW to use them effectively.
+
+[click] Simple one-liner definition.
+
+[click] Think of it this way - MCP is the menu, Skills are the recipes.
+-->
+
+---
+layout: default
+class: grid-bg noise-overlay crosshair-frame
+---
+
+# Installing the MCP
+
+<div style="margin-top: 36px;">
+
+<p v-click style="color: #888; margin-bottom: 20px;">One command to get Chrome DevTools MCP running:</p>
+
+<div v-after class="terminal" style="font-size: 1.1em;">
+  <span class="terminal-prompt">$</span>
+  <span class="terminal-text"> npx -y chrome-devtools-mcp@latest</span>
+</div>
+
+<div v-click style="margin-top: 40px;">
+  <p style="color: #888; margin-bottom: 12px;">That's it. This starts an MCP server that speaks Chrome DevTools Protocol.</p>
+  <p style="color: #555; font-size: 0.85em; font-family: 'JetBrains Mono', monospace;">
+    Connects to Chrome on debugging port 9222
+  </p>
+</div>
+
+</div>
+
+<!--
+Installation is dead simple - one npx command and you're running.
+
+[click] This single command starts an MCP server that knows how to talk to Chrome through the DevTools Protocol.
+
+[click] It connects to Chrome's debugging port - that's port 9222 by default.
+-->
+
+---
+layout: default
+class: grid-bg noise-overlay crosshair-frame
+---
+
+# Connecting to Claude
+
+<p style="color: #888; margin-top: 28px;">Drop this in your <code>.mcp.json</code> config:</p>
+
+```json {all|3|4|5|6-8|all}
+{
+  "mcpServers": {
+    "chrome-devtools-mcp": {
+      "command": "npx",
+      "args": ["-y", "chrome-devtools-mcp@latest"],
+      "env": {
+        "CHROME_DEBUGGING_PORT": "9222"
       }
     }
   }
 }
 ```
 
-```ts
-// step 3
-export default {
-  data: () => ({
-    author: {
-      name: 'John Doe',
-      books: [
-        'Vue 2 - Advanced Guide',
-        'Vue 3 - Basic Guide',
-        'Vue 4 - The Mystery'
-      ]
-    }
-  })
-}
-```
-
-Non-code blocks are ignored.
-
-```vue
-<!-- step 4 -->
-<script setup>
-const author = {
-  name: 'John Doe',
-  books: [
-    'Vue 2 - Advanced Guide',
-    'Vue 3 - Basic Guide',
-    'Vue 4 - The Mystery'
-  ]
-}
-</script>
-```
-````
-
----
-
-# Components
-
-<div grid="~ cols-2 gap-4">
-<div>
-
-You can use Vue components directly inside your slides.
-
-We have provided a few built-in components like `<Tweet/>` and `<Youtube/>` that you can use directly. And adding your custom components is also super easy.
-
-```html
-<Counter :count="10" />
-```
-
-<!-- ./components/Counter.vue -->
-<Counter :count="10" m="t-4" />
-
-Check out [the guides](https://sli.dev/builtin/components.html) for more.
-
-</div>
-<div>
-
-```html
-<Tweet id="1390115482657726468" />
-```
-
-<Tweet id="1390115482657726468" scale="0.65" />
-
-</div>
-</div>
-
 <!--
-Presenter note with **bold**, *italic*, and ~~striked~~ text.
+Here's the config that connects Claude to the MCP server.
 
-Also, HTML elements are valid:
-<div class="flex w-full">
-  <span style="flex-grow: 1;">Left content</span>
-  <span>Right content</span>
-</div>
+[click] The .mcp.json file is where Claude looks for MCP configurations.
+
+[click] We name our server "chrome-devtools-mcp"
+[click] The command is npx
+[click] With the args to install and run the latest version
+[click] And we set the Chrome debugging port
+[click] That's the complete configuration.
 -->
 
 ---
-class: px-20
+layout: default
+class: grid-bg noise-overlay crosshair-frame
 ---
 
-# Themes
+# Installing Skills
 
-Slidev comes with powerful theming support. Themes can provide styles, layouts, components, or even configurations for tools. Switching between themes by just **one edit** in your frontmatter:
+<div style="margin-top: 32px;">
 
-<div grid="~ cols-2 gap-2" m="t-2">
-
-```yaml
----
-theme: default
----
-```
-
-```yaml
----
-theme: seriph
----
-```
-
-<img border="rounded" src="https://github.com/slidevjs/themes/blob/main/screenshots/theme-default/01.png?raw=true" alt="">
-
-<img border="rounded" src="https://github.com/slidevjs/themes/blob/main/screenshots/theme-seriph/01.png?raw=true" alt="">
-
+<div v-click style="margin-bottom: 28px;">
+  <p style="font-size: 1.1em; margin-bottom: 16px;">
+    I personally like <span style="color: #33ff77; font-weight: 700;">skills.sh</span>
+  </p>
+  <p style="color: #888;">Find the Chrome CDP skills and install them into your agent.</p>
 </div>
 
-Read more about [How to use a theme](https://sli.dev/guide/theme-addon#use-theme) and
-check out the [Awesome Themes Gallery](https://sli.dev/resources/theme-gallery).
-
----
-
-# Clicks Animations
-
-You can add `v-click` to elements to add a click animation.
-
-<div v-click>
-
-This shows up when you click the slide:
-
-```html
-<div v-click>This shows up when you click the slide.</div>
-```
-
-</div>
-
-<br>
-
-<v-click>
-
-The <span v-mark.red="3"><code>v-mark</code> directive</span>
-also allows you to add
-<span v-mark.circle.orange="4">inline marks</span>
-, powered by [Rough Notation](https://roughnotation.com/):
-
-```html
-<span v-mark.underline.orange>inline markers</span>
-```
-
-</v-click>
-
-<div mt-20 v-click>
-
-[Learn more](https://sli.dev/guide/animations#click-animation)
-
-</div>
-
----
-
-# Motions
-
-Motion animations are powered by [@vueuse/motion](https://motion.vueuse.org/), triggered by `v-motion` directive.
-
-```html
-<div
-  v-motion
-  :initial="{ x: -80 }"
-  :enter="{ x: 0 }"
-  :click-3="{ x: 80 }"
-  :leave="{ x: 1000 }"
->
-  Slidev
-</div>
-```
-
-<div class="w-60 relative">
-  <div class="relative w-40 h-40">
-    <img
-      v-motion
-      :initial="{ x: 800, y: -100, scale: 1.5, rotate: -50 }"
-      :enter="final"
-      class="absolute inset-0"
-      src="https://sli.dev/logo-square.png"
-      alt=""
-    />
-    <img
-      v-motion
-      :initial="{ y: 500, x: -100, scale: 2 }"
-      :enter="final"
-      class="absolute inset-0"
-      src="https://sli.dev/logo-circle.png"
-      alt=""
-    />
-    <img
-      v-motion
-      :initial="{ x: 600, y: 400, scale: 2, rotate: 100 }"
-      :enter="final"
-      class="absolute inset-0"
-      src="https://sli.dev/logo-triangle.png"
-      alt=""
-    />
-  </div>
-
-  <div
-    class="text-5xl absolute top-14 left-40 text-[#2B90B6] -z-1"
-    v-motion
-    :initial="{ x: -80, opacity: 0}"
-    :enter="{ x: 0, opacity: 1, transition: { delay: 2000, duration: 1000 } }">
-    Slidev
+<div v-click style="margin-top: 32px;">
+  <div class="terminal">
+    <p style="margin-bottom: 8px;"><span class="terminal-prompt">></span> <span class="terminal-text">Browse skills.sh</span></p>
+    <p style="margin-bottom: 8px;"><span class="terminal-prompt">></span> <span class="terminal-text">Find "Chrome DevTools" skills</span></p>
+    <p><span class="terminal-prompt">></span> <span class="terminal-text">Install into your project</span></p>
   </div>
 </div>
 
-<!-- vue script setup scripts can be directly used in markdown, and will only affects current page -->
-<script setup lang="ts">
-const final = {
-  x: 0,
-  y: 0,
-  rotate: 0,
-  scale: 1,
-  transition: {
-    type: 'spring',
-    damping: 10,
-    stiffness: 20,
-    mass: 2
-  }
-}
-</script>
-
-<div
-  v-motion
-  :initial="{ x:35, y: 30, opacity: 0}"
-  :enter="{ y: 0, opacity: 1, transition: { delay: 3500 } }">
-
-[Learn more](https://sli.dev/guide/animations.html#motion)
+<div v-click style="margin-top: 32px; padding: 16px 24px; border-left: 2px solid #ff8c69; background: rgba(255, 140, 105, 0.04);">
+  <p style="font-size: 0.95em; color: #ccc;">
+    Skills give the agent context on <em>how</em> to effectively use the Chrome DevTools MCP -
+    what commands to run, what patterns to follow, what to watch out for.
+  </p>
+</div>
 
 </div>
 
----
+<!--
+skills.sh is a great resource for finding pre-built skills.
 
-# $\LaTeX$
+[click] Just browse, find the Chrome skills, and install.
 
-$\LaTeX$ is supported out-of-box. Powered by [$\KaTeX$](https://katex.org/).
+[click] Three simple steps.
 
-<div h-3 />
-
-Inline $\sqrt{3x-1}+(1+x)^2$
-
-Block
-$$ {1|3|all}
-\begin{aligned}
-\nabla \cdot \vec{E} &= \frac{\rho}{\varepsilon_0} \\
-\nabla \cdot \vec{B} &= 0 \\
-\nabla \times \vec{E} &= -\frac{\partial\vec{B}}{\partial t} \\
-\nabla \times \vec{B} &= \mu_0\vec{J} + \mu_0\varepsilon_0\frac{\partial\vec{E}}{\partial t}
-\end{aligned}
-$$
-
-[Learn more](https://sli.dev/features/latex)
+[click] The skills give your agent the "how-to" knowledge for working with Chrome DevTools.
+-->
 
 ---
+layout: default
+class: grid-bg noise-overlay crosshair-frame
+---
 
-# Diagrams
+# MCP + Skill = Full Browser Control
 
-You can create diagrams / graphs from textual descriptions, directly in your Markdown.
+<div style="margin-top: 24px;">
 
-<div class="grid grid-cols-4 gap-5 pt-4 -mb-6">
-
-```mermaid {scale: 0.5, alt: 'A simple sequence diagram'}
-sequenceDiagram
-    Alice->John: Hello John, how are you?
-    Note over Alice,John: A typical interaction
-```
-
-```mermaid {theme: 'neutral', scale: 0.8}
-graph TD
-B[Text] --> C{Decision}
-C -->|One| D[Result 1]
-C -->|Two| E[Result 2]
-```
-
-```mermaid
-mindmap
-  root((mindmap))
-    Origins
-      Long history
-      ::icon(fa fa-book)
-      Popularisation
-        British popular psychology author Tony Buzan
-    Research
-      On effectiveness<br/>and features
-      On Automatic creation
-        Uses
-            Creative techniques
-            Strategic planning
-            Argument mapping
-    Tools
-      Pen and paper
-      Mermaid
-```
-
-```plantuml {scale: 0.7}
-@startuml
-
-package "Some Group" {
-  HTTP - [First Component]
-  [Another Component]
-}
-
-node "Other Groups" {
-  FTP - [Second Component]
-  [First Component] --> FTP
-}
-
-cloud {
-  [Example 1]
-}
-
-database "MySql" {
-  folder "This is my folder" {
-    [Folder 3]
-  }
-  frame "Foo" {
-    [Frame 4]
-  }
-}
-
-[Another Component] --> [Example 1]
-[Example 1] --> [Folder 3]
-[Folder 3] --> [Frame 4]
-
-@enduml
-```
-
+<div v-click style="text-align: center; margin-bottom: 36px;">
+  <p style="font-size: 1.3em; font-weight: 600;">
+    When you combine MCP + Skill, your agent gets <span style="color: #33ff77;">full access</span> over the Chrome browser
+  </p>
 </div>
 
-Learn more: [Mermaid Diagrams](https://sli.dev/features/mermaid) and [PlantUML Diagrams](https://sli.dev/features/plantuml)
-
----
-foo: bar
-dragPos:
-  square: 691,32,167,_,-16
----
-
-# Draggable Elements
-
-Double-click on the draggable elements to edit their positions.
-
-<br>
-
-###### Directive Usage
-
-```md
-<img v-drag="'square'" src="https://sli.dev/logo.png">
-```
-
-<br>
-
-###### Component Usage
-
-```md
-<v-drag text-3xl>
-  <div class="i-carbon:arrow-up" />
-  Use the `v-drag` component to have a draggable container!
-</v-drag>
-```
-
-<v-drag pos="663,206,261,_,-15">
-  <div text-center text-3xl border border-main rounded>
-    Double-click me!
+<div v-click style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px;">
+  <div class="capability-card">
+    <div class="cap-icon" style="color: #33ff77;">&#9679;</div>
+    <p class="cap-title">Navigate</p>
+    <p class="cap-desc">Open pages, click elements, fill forms</p>
   </div>
-</v-drag>
+  <div class="capability-card">
+    <div class="cap-icon" style="color: #ff8c69;">&#9679;</div>
+    <p class="cap-title">Inspect</p>
+    <p class="cap-desc">Read DOM, check console, network requests</p>
+  </div>
+  <div class="capability-card">
+    <div class="cap-icon" style="color: #ffff99;">&#9679;</div>
+    <p class="cap-title">Debug</p>
+    <p class="cap-desc">Screenshots, performance, accessibility</p>
+  </div>
+</div>
 
-<img v-drag="'square'" src="https://sli.dev/logo.png">
+<div v-click style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px;">
+  <div class="capability-card">
+    <div class="cap-icon" style="color: #c79fef;">&#9679;</div>
+    <p class="cap-title">Test</p>
+    <p class="cap-desc">Visual regression, Lighthouse audits</p>
+  </div>
+  <div class="capability-card">
+    <div class="cap-icon" style="color: #98fb98;">&#9679;</div>
+    <p class="cap-title">Automate</p>
+    <p class="cap-desc">Workflows, scraping, monitoring</p>
+  </div>
+  <div class="capability-card">
+    <div class="cap-icon" style="color: #7fffd4;">&#9679;</div>
+    <p class="cap-title">Design</p>
+    <p class="cap-desc">Live preview, iterate on UI in real-time</p>
+  </div>
+</div>
 
-###### Draggable Arrow
+</div>
 
-```md
-<v-drag-arrow two-way />
-```
+<style>
+.capability-card {
+  padding: 20px;
+  border: 1px solid rgba(255,255,255,0.06);
+  background: rgba(255,255,255,0.02);
+  text-align: center;
+}
+.cap-icon {
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+.cap-title {
+  font-weight: 700;
+  font-size: 1em;
+  margin-bottom: 4px;
+}
+.cap-desc {
+  color: #777;
+  font-size: 0.78em;
+  line-height: 1.4;
+}
+</style>
 
-<v-drag-arrow pos="67,452,253,46" two-way op70 />
+<!--
+This is where the magic happens.
 
----
-src: ./pages/imported-slides.md
-hide: false
----
+[click] MCP gives the agent the tools, Skills tell it how to use them.
 
----
+[click] Navigate, inspect, debug...
 
-# Monaco Editor
-
-Slidev provides built-in Monaco Editor support.
-
-Add `{monaco}` to the code block to turn it into an editor:
-
-```ts {monaco}
-import { ref } from 'vue'
-import { emptyArray } from './external'
-
-const arr = ref(emptyArray(10))
-```
-
-Use `{monaco-run}` to create an editor that can execute the code directly in the slide:
-
-```ts {monaco-run}
-import { version } from 'vue'
-import { emptyArray, sayHello } from './external'
-
-sayHello()
-console.log(`vue ${version}`)
-console.log(emptyArray<number>(10).reduce(fib => [...fib, fib.at(-1)! + fib.at(-2)!], [1, 1]))
-```
+[click] Test, automate, and even design - all through your AI agent talking to Chrome.
+-->
 
 ---
 layout: center
-class: text-center
+class: noise-overlay
 ---
 
-# Learn More
+<div style="text-align: center; position: relative;">
+  <ParticleBackground />
+  <div style="position: relative; z-index: 10;">
+    <h1 style="font-size: 3em; margin-bottom: 16px;">Thank You</h1>
+    <p style="color: #33ff77; font-family: 'JetBrains Mono', monospace; font-size: 0.95em; letter-spacing: 1px;">
+      [ SESSION_COMPLETE ]
+    </p>
+    <div style="margin-top: 40px; display: flex; gap: 24px; justify-content: center;">
+      <span class="badge">@DaniAkash</span>
+    </div>
+  </div>
+</div>
 
-[Documentation](https://sli.dev) · [GitHub](https://github.com/slidevjs/slidev) · [Showcases](https://sli.dev/resources/showcases)
-
-<PoweredBySlidev mt-10 />
+<!--
+Thanks for attending! Let's connect and build amazing things with AI and the browser.
+-->
