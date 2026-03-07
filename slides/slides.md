@@ -479,6 +479,21 @@ This is where the magic happens.
 -->
 
 ---
+layout: center
+class: grid-bg noise-overlay
+---
+
+<div style="text-align: center;">
+  <p class="data-label" style="margin-bottom: 16px; font-size: 13px;">SWITCHING WINDOWS</p>
+  <h1 style="font-size: 4em; font-weight: 900; letter-spacing: -0.03em;">Demo Time</h1>
+  <p style="color: #33ff77; font-family: 'JetBrains Mono', monospace; font-size: 1em; margin-top: 20px; letter-spacing: 2px;">[ live ]</p>
+</div>
+
+<!--
+Switching to the live demo now.
+-->
+
+---
 layout: none
 ---
 
