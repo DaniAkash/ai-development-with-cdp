@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseBoard — Service Status</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-secondary: #64748b;
+      --green: #22c55e;
+      --yellow: #f59e0b;
+      --red: #ef4444;
+      --blue: #3b82f6;
+      --accent: #6366f1;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── Header ── */
+    .header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 32px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .logo {
+      font-size: 1.1em;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--green);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.85); }
+    }
+    .header-meta {
+      margin-left: 24px;
+      font-size: 0.78em;
+      color: var(--text-secondary);
+    }
+    .header-right {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .header-btn {
+      padding: 6px 14px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: transparent;
+      font-size: 0.8em;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--text-secondary);
+    }
+    .header-btn:hover { background: var(--bg); }
+    .status-summary {
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.78em;
+      font-weight: 600;
+    }
+    .status-degraded {
+      background: rgba(239,68,68,0.08);
+      color: var(--red);
+    }
+
+    /* ── Page ── */
+    .page { max-width: 1100px; margin: 0 auto; padding: 32px; }
+
+    /* ── Incident banner ── */
+    .incident-banner {
+      background: rgba(239,68,68,0.06);
+      border: 1px solid rgba(239,68,68,0.2);
+      border-left: 4px solid var(--red);
+      border-radius: 8px;
+      padding: 14px 20px;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .incident-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+    .incident-title { font-weight: 700; font-size: 0.9em; color: var(--red); margin-bottom: 3px; }
+    .incident-detail { font-size: 0.82em; color: var(--text-secondary); line-height: 1.5; }
+
+    /* ── Section headings ── */
+    .section-title {
+      font-size: 0.72em;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    /* ── Service grid ── */
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .service-name { font-size: 0.92em; font-weight: 700; margin-bottom: 2px; }
+    .service-endpoint { font-size: 0.7em; color: var(--text-secondary); font-family: monospace; }
+    .service-status-badge {
+      font-size: 0.7em;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 20px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .badge-ok { background: rgba(34,197,94,0.1); color: var(--green); }
+    .badge-loading { background: rgba(99,102,241,0.1); color: var(--accent); }
+    .badge-error { background: rgba(239,68,68,0.1); color: var(--red); }
+
+    .service-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .metric-item {}
+    .metric-label { font-size: 0.65em; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-secondary); margin-bottom: 3px; }
+    .metric-value { font-size: 1em; font-weight: 700; }
+
+    /* Loading shimmer */
+    .shimmer {
+      height: 16px;
+      background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+      border-radius: 3px;
+      width: 70%;
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* ── Activity feed ── */
+    .bottom-row { display: grid; grid-template-columns: 1fr 340px; gap: 20px; }
+
+    .feed-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .feed-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .feed-title { font-size: 0.88em; font-weight: 700; }
+    .feed-empty {
+      padding: 40px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.85em;
+    }
+    .feed-list { padding: 0; }
+    .feed-item {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .feed-item:last-child { border-bottom: none; }
+    .feed-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      flex-shrink: 0; margin-top: 4px;
+    }
+    .feed-content .feed-msg { font-size: 0.82em; margin-bottom: 2px; }
+    .feed-content .feed-time { font-size: 0.7em; color: var(--text-secondary); }
+
+    /* ── Config widget ── */
+    .config-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .config-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .config-title { font-size: 0.88em; font-weight: 700; margin-bottom: 2px; }
+    .config-sub { font-size: 0.72em; color: var(--text-secondary); }
+    .config-body {
+      padding: 20px;
+    }
+    .config-loading {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+      text-align: center;
+      padding: 24px 20px;
+      color: var(--text-secondary);
+      font-size: 0.82em;
+    }
+    .spinner {
+      width: 24px; height: 24px;
+      border: 2px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .config-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.82em;
+    }
+    .config-row:last-child { border-bottom: none; }
+    .config-key { color: var(--text-secondary); }
+    .config-val { font-weight: 600; font-family: monospace; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo">
+    <div class="logo-dot"></div>
+    PulseBoard
+  </div>
+  <div class="header-meta">Last checked: just now · 6 services monitored</div>
+  <div class="header-right">
+    <div class="status-summary status-degraded">⚠ Partial Outage</div>
+    <button class="header-btn">Subscribe</button>
+    <button class="header-btn">History</button>
+  </div>
+</header>
+
+<div class="page">
+
+  <div class="incident-banner">
+    <div class="incident-icon">🚨</div>
+    <div>
+      <div class="incident-title">Active Incident · Metrics API Unavailable</div>
+      <div class="incident-detail">
+        Multiple services are failing to reach the metrics API. Team is investigating.
+        Started at 14:32 UTC · Duration: ongoing
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">Services</div>
+  <div class="service-grid" id="service-grid">
+
+    <!-- Service 1 — fetches from non-running localhost -->
+    <div class="service-card">
+      <div class="service-header">
+        <div>
+          <div class="service-name">Metrics API</div>
+          <div class="service-endpoint">localhost:3001/api/metrics</div>
+        </div>
+        <span class="service-status-badge badge-loading" id="badge-metrics">Checking…</span>
+      </div>
+      <div class="service-metrics">
+        <div class="metric-item">
+          <div class="metric-label">Latency</div>
+          <div class="metric-value" id="val-metrics-lat"><div class="shimmer"></div></div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">Uptime</div>
+          <div class="metric-value" id="val-metrics-up"><div class="shimmer"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Service 2 — missing config file (404) -->
+    <div class="service-card">
+      <div class="service-header">
+        <div>
+          <div class="service-name">App Config</div>
+          <div class="service-endpoint">/api/config.json</div>
+        </div>
+        <span class="service-status-badge badge-loading" id="badge-config">Checking…</span>
+      </div>
+      <div class="service-metrics">
+        <div class="metric-item">
+          <div class="metric-label">Version</div>
+          <div class="metric-value" id="val-config-ver"><div class="shimmer"></div></div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">Region</div>
+          <div class="metric-value" id="val-config-reg"><div class="shimmer"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Service 3 — user data, no error handling (stuck on loading) -->
+    <div class="service-card">
+      <div class="service-header">
+        <div>
+          <div class="service-name">User Service</div>
+          <div class="service-endpoint">/api/users/status</div>
+        </div>
+        <span class="service-status-badge badge-loading" id="badge-users">Checking…</span>
+      </div>
+      <div class="service-metrics">
+        <div class="metric-item">
+          <div class="metric-label">Active Users</div>
+          <div class="metric-value" id="val-users-active"><div class="shimmer"></div></div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">Req/sec</div>
+          <div class="metric-value" id="val-users-rps"><div class="shimmer"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Service 4 — another missing endpoint -->
+    <div class="service-card">
+      <div class="service-header">
+        <div>
+          <div class="service-name">Notification Hub</div>
+          <div class="service-endpoint">/api/notifications/health</div>
+        </div>
+        <span class="service-status-badge badge-loading" id="badge-notif">Checking…</span>
+      </div>
+      <div class="service-metrics">
+        <div class="metric-item">
+          <div class="metric-label">Queue Depth</div>
+          <div class="metric-value" id="val-notif-q"><div class="shimmer"></div></div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">Sent Today</div>
+          <div class="metric-value" id="val-notif-s"><div class="shimmer"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Service 5 — actually works (static data) -->
+    <div class="service-card">
+      <div class="service-header">
+        <div>
+          <div class="service-name">CDN</div>
+          <div class="service-endpoint">cdn.pulse-status.io</div>
+        </div>
+        <span class="service-status-badge badge-ok">Operational</span>
+      </div>
+      <div class="service-metrics">
+        <div class="metric-item">
+          <div class="metric-label">Latency</div>
+          <div class="metric-value">12 ms</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">Cache Hit</div>
+          <div class="metric-value">98.4%</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Service 6 — also works (static) -->
+    <div class="service-card">
+      <div class="service-header">
+        <div>
+          <div class="service-name">Auth Service</div>
+          <div class="service-endpoint">auth.internal</div>
+        </div>
+        <span class="service-status-badge badge-ok">Operational</span>
+      </div>
+      <div class="service-metrics">
+        <div class="metric-item">
+          <div class="metric-label">Tokens/sec</div>
+          <div class="metric-value">2,840</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">Error Rate</div>
+          <div class="metric-value">0.02%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-row">
+    <!-- Activity Feed — stuck loading because fetch fails -->
+    <div class="feed-card">
+      <div class="feed-header">
+        <div class="feed-title">Recent Activity</div>
+        <span style="font-size:0.75em; color:var(--text-secondary);">Live</span>
+      </div>
+      <div id="activity-feed">
+        <div class="feed-empty">
+          <div class="spinner" style="margin: 0 auto 10px;"></div>
+          Loading activity…
+        </div>
+      </div>
+    </div>
+
+    <!-- Config panel — fetches missing file, shows loader forever -->
+    <div class="config-card">
+      <div class="config-header">
+        <div class="config-title">Environment Config</div>
+        <div class="config-sub">Loaded from /api/config.json</div>
+      </div>
+      <div id="config-body">
+        <div class="config-loading">
+          <div class="spinner"></div>
+          Fetching configuration…
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // ==========================================================
+  // BUG 1: Fetch to localhost:3001 — service is not running.
+  //         Chrome will show: ERR_CONNECTION_REFUSED in Network panel.
+  //         No error handler means the UI stays in "Checking…" state.
+  // ==========================================================
+  async function checkMetricsAPI() {
+    // No try/catch — if this fails, badge stays "Checking…"
+    const res  = await fetch('http://localhost:3001/api/metrics');
+    const data = await res.json();
+    document.getElementById('badge-metrics').textContent  = 'Operational';
+    document.getElementById('badge-metrics').className    = 'service-status-badge badge-ok';
+    document.getElementById('val-metrics-lat').textContent = data.latency + ' ms';
+    document.getElementById('val-metrics-up').textContent  = data.uptime + '%';
+  }
+
+  // ==========================================================
+  // BUG 2: Fetch for /api/config.json — file doesn't exist.
+  //         Returns HTTP 404. No error handling.
+  //         Both the badge and the config panel stay loading forever.
+  // ==========================================================
+  async function checkAppConfig() {
+    const res  = await fetch('/api/config.json');
+    const data = await res.json();
+    document.getElementById('badge-config').textContent  = 'Operational';
+    document.getElementById('badge-config').className    = 'service-status-badge badge-ok';
+    document.getElementById('val-config-ver').textContent = data.version;
+    document.getElementById('val-config-reg').textContent = data.region;
+
+    // Render config panel
+    document.getElementById('config-body').innerHTML = `
+      <div style="padding:0 20px;">
+        ${Object.entries(data).map(([k,v]) => `
+          <div class="config-row">
+            <span class="config-key">${k}</span>
+            <span class="config-val">${v}</span>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  // ==========================================================
+  // BUG 4: No error handling — UI stuck on loading.
+  //         fetch('/api/users/status') returns 404 (file missing).
+  //         Without .catch(), the promise rejection is unhandled
+  //         and the loading shimmer never resolves.
+  // ==========================================================
+  async function checkUserService() {
+    const res  = await fetch('/api/users/status');
+    const data = await res.json();
+    document.getElementById('badge-users').textContent   = 'Operational';
+    document.getElementById('badge-users').className     = 'service-status-badge badge-ok';
+    document.getElementById('val-users-active').textContent = data.activeUsers.toLocaleString();
+    document.getElementById('val-users-rps').textContent    = data.requestsPerSecond;
+  }
+
+  async function checkNotificationHub() {
+    const res  = await fetch('/api/notifications/health');
+    const data = await res.json();
+    document.getElementById('badge-notif').textContent   = 'Operational';
+    document.getElementById('badge-notif').className     = 'service-status-badge badge-ok';
+    document.getElementById('val-notif-q').textContent   = data.queueDepth.toLocaleString();
+    document.getElementById('val-notif-s').textContent   = data.sentToday.toLocaleString();
+  }
+
+  // ==========================================================
+  // BUG 3: Infinite retry loop — no exponential backoff, no limit.
+  //         Every failed request retries after 1 second unconditionally.
+  //         This floods the Network panel with hundreds of requests.
+  //         The activity feed is also affected by this loop.
+  // ==========================================================
+  function fetchActivityFeed() {
+    fetch('/api/activity/recent')
+      .then(r => r.json())
+      .then(data => {
+        const feed = document.getElementById('activity-feed');
+        feed.innerHTML = '<div class="feed-list">' +
+          data.events.map(e => `
+            <div class="feed-item">
+              <div class="feed-dot" style="background:${e.color}"></div>
+              <div class="feed-content">
+                <div class="feed-msg">${e.message}</div>
+                <div class="feed-time">${e.time}</div>
+              </div>
+            </div>
+          `).join('') +
+        '</div>';
+      })
+      .catch(() => {
+        // BUG 3: Retry immediately after failure — no delay increase, no max retries.
+        //         This creates an infinite loop that floods the network tab.
+        setTimeout(fetchActivityFeed, 1000);
+      });
+  }
+
+  // ==========================================================
+  // Init — kick off all health checks simultaneously
+  // ==========================================================
+  checkMetricsAPI();
+  checkAppConfig();
+  checkUserService();
+  checkNotificationHub();
+  fetchActivityFeed();
+</script>
+</body>
+</html>

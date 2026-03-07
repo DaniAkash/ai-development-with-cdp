@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Metric — Analytics Dashboard</title>
+  <style>
+    :root {
+      --bg: #0d0d14;
+      --surface: #13131f;
+      --surface2: #1a1a2e;
+      --border: rgba(255,255,255,0.07);
+      --text: #e2e8f0;
+      --dim: #64748b;
+      --accent: #818cf8;
+      --green: #34d399;
+      --yellow: #fbbf24;
+      --red: #f87171;
+      --purple: #a78bfa;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* ── Sidebar ── */
+    .sidebar {
+      width: 220px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+    .sidebar-logo {
+      padding: 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-mark {
+      width: 28px; height: 28px; border-radius: 6px;
+      background: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px;
+    }
+    .logo-label { font-weight: 800; font-size: 1em; color: white; letter-spacing: -0.02em; }
+    .sidebar-nav { padding: 12px; flex: 1; }
+    .nav-item {
+      display: flex; align-items: center; gap: 9px;
+      padding: 8px 10px; border-radius: 6px;
+      font-size: 0.82em; color: var(--dim);
+      cursor: pointer; margin-bottom: 2px;
+      transition: all 0.15s; font-style: normal;
+    }
+    .nav-item:hover { background: rgba(255,255,255,0.04); color: var(--text); }
+    .nav-item.active { background: rgba(129,140,248,0.12); color: var(--accent); }
+    .sidebar-footer {
+      padding: 14px;
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .user-dot {
+      width: 30px; height: 30px; border-radius: 50%;
+      background: linear-gradient(135deg, #818cf8, #a78bfa);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.72em; font-weight: 700; color: white;
+    }
+    .user-info-text { font-size: 0.78em; }
+    .user-info-name { color: var(--text); font-weight: 600; }
+    .user-info-role { color: var(--dim); }
+
+    /* ── Main ── */
+    .main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      height: 56px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .topbar-title { font-size: 0.95em; font-weight: 700; flex: 1; color: white; }
+    .date-range {
+      display: flex; align-items: center; gap: 6px;
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.78em; color: var(--dim); cursor: pointer;
+    }
+    .refresh-btn {
+      padding: 6px 12px;
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.78em;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .refresh-btn:hover { opacity: 0.9; }
+
+    .content { flex: 1; overflow-y: auto; padding: 22px 24px; }
+
+    /* ── KPI cards ── */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+    .kpi-label { font-size: 0.72em; color: var(--dim); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+    .kpi-value { font-size: 1.9em; font-weight: 800; letter-spacing: -0.03em; line-height: 1; margin-bottom: 6px; }
+    .kpi-delta {
+      font-size: 0.73em;
+      display: flex; align-items: center; gap: 4px;
+    }
+    .delta-up { color: var(--green); }
+    .delta-down { color: var(--red); }
+
+    /* ── Chart area ── */
+    .chart-row { display: grid; grid-template-columns: 2fr 1fr; gap: 14px; margin-bottom: 20px; }
+    .chart-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+    }
+    .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    .card-title { font-size: 0.88em; font-weight: 700; }
+    .card-badge {
+      font-size: 0.7em;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .badge-live { background: rgba(52,211,153,0.15); color: var(--green); }
+
+    .chart-area {
+      height: 180px;
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .bar-wrapper {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+    .bar {
+      width: 100%;
+      border-radius: 3px 3px 0 0;
+      min-height: 4px;
+      transition: height 0.3s;
+      cursor: pointer;
+    }
+    .bar-label { font-size: 0.6em; color: var(--dim); }
+
+    .donut-container { display: flex; align-items: center; justify-content: center; height: 180px; position: relative; }
+    svg.donut { transform: rotate(-90deg); }
+    .donut-label {
+      position: absolute;
+      text-align: center;
+    }
+    .donut-val { font-size: 1.4em; font-weight: 800; }
+    .donut-sub { font-size: 0.65em; color: var(--dim); }
+
+    /* ── Table ── */
+    .table-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .table-head { padding: 16px 20px; border-bottom: 1px solid var(--border); }
+    .table-title { font-size: 0.88em; font-weight: 700; }
+    table { width: 100%; border-collapse: collapse; }
+    thead th {
+      padding: 10px 20px;
+      text-align: left;
+      font-size: 0.7em;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--dim);
+      border-bottom: 1px solid var(--border);
+    }
+    tbody tr { border-bottom: 1px solid var(--border); transition: background 0.1s; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: rgba(255,255,255,0.02); }
+    tbody td { padding: 11px 20px; font-size: 0.82em; }
+    .page-url { color: var(--accent); font-family: monospace; font-size: 0.9em; }
+    .metric-bar {
+      width: 80px; height: 5px; background: var(--border); border-radius: 3px; overflow: hidden;
+    }
+    .metric-bar-fill { height: 100%; border-radius: 3px; background: var(--accent); }
+
+    .status-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 6px; }
+  </style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark">📊</div>
+    <div class="logo-label">Metric</div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-item active"><i>📊</i> Overview</div>
+    <div class="nav-item"><i>📈</i> Traffic</div>
+    <div class="nav-item"><i>👥</i> Users</div>
+    <div class="nav-item"><i>🛒</i> Conversions</div>
+    <div class="nav-item"><i>⚡</i> Performance</div>
+    <div class="nav-item"><i>🔔</i> Alerts</div>
+    <div class="nav-item"><i>⚙️</i> Settings</div>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="user-dot">DA</div>
+    <div class="user-info-text">
+      <div class="user-info-name">Dani Akash</div>
+      <div class="user-info-role">Admin</div>
+    </div>
+  </div>
+</aside>
+
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-title">Overview Dashboard</div>
+    <div class="date-range">📅 Last 30 days ▾</div>
+    <button class="refresh-btn" onclick="refreshDashboard()">↻ Refresh</button>
+  </div>
+
+  <div class="content">
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">Total Users</div>
+        <div class="kpi-value" id="kpi-users">—</div>
+        <div class="kpi-delta delta-up">↑ 12.4% vs last month</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Page Views</div>
+        <div class="kpi-value" id="kpi-views">—</div>
+        <div class="kpi-delta delta-up">↑ 8.7% vs last month</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Bounce Rate</div>
+        <div class="kpi-value" id="kpi-bounce" style="color: var(--red);">—</div>
+        <div class="kpi-delta delta-down">↑ 3.1% vs last month</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Avg. Session</div>
+        <div class="kpi-value" id="kpi-session">—</div>
+        <div class="kpi-delta delta-up">↑ 0:24 vs last month</div>
+      </div>
+    </div>
+
+    <div class="chart-row">
+      <div class="chart-card">
+        <div class="card-header">
+          <div class="card-title">Daily Active Users</div>
+          <span class="card-badge badge-live">● LIVE</span>
+        </div>
+        <div class="chart-area" id="bar-chart"></div>
+      </div>
+      <div class="chart-card">
+        <div class="card-header">
+          <div class="card-title">Traffic Sources</div>
+        </div>
+        <div class="donut-container">
+          <svg class="donut" width="140" height="140" viewBox="0 0 140 140">
+            <circle cx="70" cy="70" r="54" fill="none" stroke="#818cf8" stroke-width="22" stroke-dasharray="200 140" />
+            <circle cx="70" cy="70" r="54" fill="none" stroke="#34d399" stroke-width="22" stroke-dasharray="80 260" stroke-dashoffset="-200" />
+            <circle cx="70" cy="70" r="54" fill="none" stroke="#fbbf24" stroke-width="22" stroke-dasharray="50 290" stroke-dashoffset="-280" />
+            <circle cx="70" cy="70" r="54" fill="none" stroke="#f87171" stroke-width="22" stroke-dasharray="30 310" stroke-dashoffset="-330" />
+          </svg>
+          <div class="donut-label">
+            <div class="donut-val">4</div>
+            <div class="donut-sub">Sources</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-card">
+      <div class="table-head">
+        <div class="table-title">Top Pages by Engagement</div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Page</th>
+            <th>Views</th>
+            <th>Avg. Time</th>
+            <th>Bounce</th>
+            <th>Score</th>
+          </tr>
+        </thead>
+        <tbody id="page-table">
+          <tr>
+            <td colspan="5" style="text-align:center; color:var(--dim); padding: 32px;">
+              Loading page data…
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ==========================================================
+  // BUG 1: Heavy synchronous computation on page load.
+  //         This blocks the main thread for ~1-2 seconds before
+  //         any content renders. Visible as a long "Scripting" block
+  //         in the Chrome Performance panel.
+  // ==========================================================
+  (function blockMainThread() {
+    const result = [];
+    // Intentionally blocking — sorting 500k random numbers
+    for (let i = 0; i < 500000; i++) {
+      result.push(Math.random());
+    }
+    result.sort((a, b) => a - b); // forces comparison on 500k items
+    console.log('[Metric] Data pre-computed:', result.length, 'entries');
+  })();
+
+
+  // ==========================================================
+  // Dashboard data (used after the blocking computation)
+  // ==========================================================
+  const dailyData = [420, 580, 510, 670, 720, 640, 590, 810, 750, 680,
+                     920, 870, 760, 830, 910, 770, 840, 960, 890, 740,
+                     810, 950, 1020, 880, 970, 1100, 1050, 990, 1070, 1120];
+
+  const pages = [
+    { url: '/dashboard',        views: 84200, time: '4:32', bounce: '28%', score: 92 },
+    { url: '/pricing',          views: 61400, time: '3:14', bounce: '41%', score: 78 },
+    { url: '/docs/quickstart',  views: 48700, time: '6:08', bounce: '19%', score: 95 },
+    { url: '/blog/cdp-tools',   views: 37200, time: '5:47', bounce: '24%', score: 88 },
+    { url: '/signup',           views: 29800, time: '2:51', bounce: '53%', score: 61 },
+    { url: '/features',         views: 24100, time: '2:28', bounce: '47%', score: 70 },
+  ];
+
+
+  // ==========================================================
+  // Render
+  // ==========================================================
+  function renderBarChart() {
+    const container = document.getElementById('bar-chart');
+    // BUG 5: document.getElementById called inside a loop on every render.
+    //         Should cache the reference once outside the loop.
+    container.innerHTML = '';
+    const max = Math.max(...dailyData);
+    const colors = ['#818cf8','#a78bfa','#818cf8','#a78bfa'];
+    dailyData.forEach((val, i) => {
+      const pct = (val / max) * 100;
+      const wrapper = document.createElement('div');
+      wrapper.className = 'bar-wrapper';
+      const bar = document.createElement('div');
+      bar.className = 'bar';
+      bar.style.height = pct + '%';
+      bar.style.background = colors[i % colors.length];
+      bar.dataset.value = val;
+
+      // BUG 4: Memory leak — mouseover listener added on every render.
+      //         When renderBarChart() is called by the interval (BUG 2),
+      //         the old bars are removed from the DOM but their listeners
+      //         are never cleaned up, accumulating in memory.
+      bar.addEventListener('mouseover', function() {
+        const tip = document.getElementById('bar-chart');
+        // Heavy: queries DOM on every mouse event
+        document.querySelectorAll('.bar').forEach(b => b.style.opacity = '0.5');
+        this.style.opacity = '1';
+      });
+      bar.addEventListener('mouseout', function() {
+        document.querySelectorAll('.bar').forEach(b => b.style.opacity = '1');
+      });
+
+      const label = document.createElement('div');
+      label.className = 'bar-label';
+      label.textContent = 'd' + (i + 1);
+      wrapper.appendChild(bar);
+      wrapper.appendChild(label);
+      container.appendChild(wrapper);
+    });
+  }
+
+  function renderTable() {
+    const tbody = document.getElementById('page-table');
+    tbody.innerHTML = '';
+    pages.forEach(page => {
+      const tr = document.createElement('tr');
+      const fillWidth = page.score;
+      tr.innerHTML = `
+        <td><span class="page-url">${page.url}</span></td>
+        <td>${page.views.toLocaleString()}</td>
+        <td>${page.time}</td>
+        <td>${page.bounce}</td>
+        <td>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div class="metric-bar"><div class="metric-bar-fill" style="width:${fillWidth}%"></div></div>
+            <span style="font-size:0.85em;">${page.score}</span>
+          </div>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function updateKPIs() {
+    document.getElementById('kpi-users').textContent  = '142,830';
+    document.getElementById('kpi-views').textContent  = '1.2M';
+    document.getElementById('kpi-bounce').textContent = '42.3%';
+    document.getElementById('kpi-session').textContent = '4:18';
+  }
+
+  // ==========================================================
+  // BUG 3: Layout thrashing — forced synchronous layout in a loop.
+  //         Reading offsetHeight forces the browser to recalculate
+  //         layout, then writing style.minHeight triggers another reflow.
+  //         This runs on every interval tick (every 500ms via BUG 2).
+  // ==========================================================
+  function updateMetricCards() {
+    const cards = document.querySelectorAll('.kpi');
+    cards.forEach(card => {
+      const h = card.offsetHeight; // forces layout recalculation
+      card.style.minHeight = h + 'px'; // triggers reflow again
+    });
+  }
+
+  function refreshDashboard() {
+    renderBarChart();
+    updateMetricCards();
+  }
+
+  // ==========================================================
+  // BUG 2: setInterval runs a full chart re-render every 500ms.
+  //         It is never cleared (no clearInterval reference kept).
+  //         Combined with BUG 4, each tick adds more event listeners.
+  //         The "LIVE" badge makes this look intentional.
+  // ==========================================================
+  setInterval(() => {
+    // Jitter the data slightly to make it look "live"
+    dailyData.forEach((_, i) => {
+      dailyData[i] = dailyData[i] + Math.floor(Math.random() * 20 - 10);
+    });
+    renderBarChart();    // re-renders entire chart + adds new listeners (BUG 4)
+    updateMetricCards(); // layout thrash (BUG 3)
+  }, 500);
+
+
+  // Initial render
+  updateKPIs();
+  renderBarChart();
+  renderTable();
+</script>
+</body>
+</html>

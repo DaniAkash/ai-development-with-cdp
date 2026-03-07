@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CDP Demo Pages — AI-Driven Web Development</title>
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --surface: #111118;
+      --border: rgba(255,255,255,0.07);
+      --text: #e0e0e0;
+      --dim: #555;
+      --green: #33ff77;
+      --orange: #ff8c69;
+      --yellow: #ffff99;
+      --purple: #c79fef;
+      --cyan: #7fffd4;
+      --teal: #98fb98;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      min-height: 100vh;
+    }
+    header {
+      padding: 56px 56px 40px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(51,255,119,0.04) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .header-eyebrow {
+      font-family: 'JetBrains Mono', 'Courier New', monospace;
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: var(--green);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: 2.8em;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .header-sub {
+      color: #777;
+      font-size: 1em;
+      line-height: 1.6;
+      max-width: 560px;
+    }
+    .header-sub code {
+      font-family: monospace;
+      background: rgba(255,255,255,0.06);
+      padding: 2px 7px;
+      border-radius: 3px;
+      color: var(--orange);
+      font-size: 0.9em;
+    }
+    .server-hint {
+      margin-top: 24px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 18px;
+      border: 1px solid rgba(51,255,119,0.15);
+      background: rgba(51,255,119,0.03);
+      font-size: 0.82em;
+    }
+    .server-hint code {
+      font-family: monospace;
+      color: var(--green);
+    }
+    main {
+      padding: 48px 56px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 20px;
+      max-width: 1280px;
+    }
+    .card {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 28px;
+      position: relative;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .card:hover { border-color: rgba(255,255,255,0.13); }
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .card-title { font-size: 1.05em; font-weight: 700; color: #fff; margin-bottom: 3px; }
+    .card-file { font-family: monospace; font-size: 0.75em; color: #555; }
+    .badge {
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border: 1px solid currentColor;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .card-desc {
+      color: #888;
+      font-size: 0.85em;
+      line-height: 1.65;
+      margin-bottom: 22px;
+    }
+    .issues-label {
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #444;
+      margin-bottom: 10px;
+    }
+    .issues {
+      list-style: none;
+      margin-bottom: 26px;
+    }
+    .issues li {
+      font-size: 0.8em;
+      color: #777;
+      padding: 3px 0 3px 16px;
+      position: relative;
+      line-height: 1.5;
+    }
+    .issues li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: #333;
+    }
+    .open-btn {
+      display: inline-block;
+      padding: 8px 18px;
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #bbb;
+      text-decoration: none;
+      font-size: 0.82em;
+      transition: all 0.15s;
+      letter-spacing: 0.3px;
+    }
+    .open-btn:hover {
+      border-color: rgba(255,255,255,0.25);
+      color: #fff;
+      background: rgba(255,255,255,0.03);
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 56px;
+      color: #333;
+      font-size: 0.8em;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-eyebrow">Chrome DevTools Protocol · Demo Pages</div>
+    <h1>AI-Driven Web Development</h1>
+    <p class="header-sub">
+      Six pages, each with realistic intentional issues. Open a page in Chrome,
+      then ask Claude (with <code>chrome-devtools-mcp</code>) to inspect, identify, and fix the problems.
+    </p>
+    <div class="server-hint">
+      <span style="color:#555;">Run:</span>
+      <code>npx http-server ./demo -p 3000 -o</code>
+      <span style="color:#555;">then connect Chrome with</span>
+      <code>--remote-debugging-port=9222</code>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Console Errors -->
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <div class="card-title">Console Errors</div>
+          <div class="card-file">console-errors.html</div>
+        </div>
+        <span class="badge" style="color: var(--green);">Inspect</span>
+      </div>
+      <p class="card-desc">
+        A polished task management app that hides multiple JavaScript runtime errors.
+        Everything looks fine until you interact with it.
+      </p>
+      <div class="issues-label">Issues</div>
+      <ul class="issues">
+        <li>ReferenceError on task creation — typo in variable name</li>
+        <li>TypeError in stats update — targets non-existent DOM element</li>
+        <li>Unhandled promise rejection in background auto-sync</li>
+        <li>TypeError when rendering a legacy task with missing <code>tags</code> field</li>
+      </ul>
+      <a href="console-errors.html" class="open-btn">Open Demo →</a>
+    </div>
+
+    <!-- 2. Broken Form -->
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <div class="card-title">Broken Form</div>
+          <div class="card-file">broken-form.html</div>
+        </div>
+        <span class="badge" style="color: var(--orange);">Navigate</span>
+      </div>
+      <p class="card-desc">
+        A SaaS sign-up form with a flawless design that silently fails on submit.
+        No error messages, no feedback — just a spinner that never stops.
+      </p>
+      <div class="issues-label">Issues</div>
+      <ul class="issues">
+        <li>Submit handler calls <code>processSignup()</code> — function doesn't exist (typo)</li>
+        <li>Loading state never resolves — button stuck disabled forever</li>
+        <li>Email validation error targets wrong element ID — message never shows</li>
+        <li>Password minimum check uses <code>&gt; 8</code> instead of <code>&gt;= 8</code></li>
+      </ul>
+      <a href="broken-form.html" class="open-btn">Open Demo →</a>
+    </div>
+
+    <!-- 3. Accessibility -->
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <div class="card-title">Accessibility Violations</div>
+          <div class="card-file">accessibility.html</div>
+        </div>
+        <span class="badge" style="color: var(--yellow);">Debug</span>
+      </div>
+      <p class="card-desc">
+        A news article page that looks sharp and editorial but fails accessibility
+        audits across multiple categories — invisible to the naked eye.
+      </p>
+      <div class="issues-label">Issues</div>
+      <ul class="issues">
+        <li>All images missing <code>alt</code> attributes</li>
+        <li>Icon-only action buttons with no accessible label</li>
+        <li>Interactive <code>&lt;div&gt;</code> used as button — no role, no keyboard support</li>
+        <li>Text contrast ratio below 4.5:1 in sidebar and byline</li>
+        <li>Newsletter form inputs have no associated <code>&lt;label&gt;</code></li>
+        <li>Heading hierarchy skips from H1 to H3</li>
+      </ul>
+      <a href="accessibility.html" class="open-btn">Open Demo →</a>
+    </div>
+
+    <!-- 4. Performance -->
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <div class="card-title">Performance Issues</div>
+          <div class="card-file">performance.html</div>
+        </div>
+        <span class="badge" style="color: var(--purple);">Debug</span>
+      </div>
+      <p class="card-desc">
+        An analytics dashboard that blocks the main thread on load, leaks memory,
+        and continuously thrashes the layout — all while looking professional.
+      </p>
+      <div class="issues-label">Issues</div>
+      <ul class="issues">
+        <li>Heavy synchronous loop blocks the main thread for ~2s on load</li>
+        <li><code>setInterval</code> re-renders entire chart every 500ms, never cleared</li>
+        <li>Layout thrashing — forced reflow in a loop on every update</li>
+        <li>Memory leak — mouseover listeners added on re-render, never cleaned up</li>
+        <li>Repeated <code>getElementById</code> calls inside a tight render loop</li>
+      </ul>
+      <a href="performance.html" class="open-btn">Open Demo →</a>
+    </div>
+
+    <!-- 5. Network Issues -->
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <div class="card-title">Network Failures</div>
+          <div class="card-file">network-issues.html</div>
+        </div>
+        <span class="badge" style="color: var(--cyan);">Inspect</span>
+      </div>
+      <p class="card-desc">
+        A live service status dashboard where every data source fails differently —
+        connection refused, 404s, and an infinite retry loop flooding the network panel.
+      </p>
+      <div class="issues-label">Issues</div>
+      <ul class="issues">
+        <li>Fetches <code>localhost:3001</code> — service not running (ERR_CONNECTION_REFUSED)</li>
+        <li>Requests <code>/api/config.json</code> — file doesn't exist (404)</li>
+        <li>Infinite retry loop — failed requests retried every second, no backoff</li>
+        <li>No error handling — all widgets stuck on "Loading..." forever</li>
+      </ul>
+      <a href="network-issues.html" class="open-btn">Open Demo →</a>
+    </div>
+
+    <!-- 6. Design Iteration -->
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <div class="card-title">Design Iteration</div>
+          <div class="card-file">design-iteration.html</div>
+        </div>
+        <span class="badge" style="color: var(--teal);">Design</span>
+      </div>
+      <p class="card-desc">
+        A fully functional expense tracker — zero bugs, 100% ugly. Built like it's 1997.
+        Ask Claude to screenshot it and redesign it iteratively using CDP.
+      </p>
+      <div class="issues-label">Design Problems</div>
+      <ul class="issues">
+        <li>Comic Sans and Times New Roman fonts throughout</li>
+        <li>Table-based layout with <code>bgcolor</code>, <code>cellpadding</code> attributes</li>
+        <li>Clashing primary colors — no visual hierarchy</li>
+        <li>Inline <code>&lt;font&gt;</code> tags and deprecated HTML elements</li>
+        <li>No whitespace, hover states, or responsive design</li>
+      </ul>
+      <a href="design-iteration.html" class="open-btn">Open Demo →</a>
+    </div>
+  </main>
+
+  <footer>
+    AI-Driven Web Development with Chrome DevTools Protocol &mdash; Demo by Dani Akash
+  </footer>
+</body>
+</html>

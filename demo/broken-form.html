@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexus — Create your account</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --border-focus: #6366f1;
+      --text: #0f172a;
+      --text-secondary: #64748b;
+      --text-placeholder: #94a3b8;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --danger: #ef4444;
+      --success: #22c55e;
+      --warning: #f59e0b;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Nav ── */
+    nav {
+      padding: 0 40px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .nav-logo {
+      font-size: 1.15em;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      margin-left: 40px;
+    }
+    .nav-links a {
+      font-size: 0.85em;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-right {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .nav-sign-in {
+      font-size: 0.85em;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+    .nav-sign-in:hover { color: var(--text); }
+
+    /* ── Layout ── */
+    .page {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: calc(100vh - 60px);
+    }
+
+    /* ── Left panel ── */
+    .left-panel {
+      background: linear-gradient(145deg, #1e1b4b 0%, #312e81 50%, #4c1d95 100%);
+      padding: 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .left-panel::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+    }
+    .left-panel::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -80px;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.03);
+    }
+    .panel-eyebrow {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 16px;
+      position: relative; z-index: 1;
+    }
+    .panel-heading {
+      font-size: 2.4em;
+      font-weight: 800;
+      color: white;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+      position: relative; z-index: 1;
+    }
+    .panel-sub {
+      color: rgba(255,255,255,0.55);
+      font-size: 0.95em;
+      line-height: 1.7;
+      margin-bottom: 48px;
+      position: relative; z-index: 1;
+    }
+    .features {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative; z-index: 1;
+    }
+    .feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .feature-icon {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: rgba(255,255,255,0.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; flex-shrink: 0;
+    }
+    .feature-text strong {
+      display: block;
+      color: white;
+      font-size: 0.88em;
+      margin-bottom: 2px;
+    }
+    .feature-text span {
+      color: rgba(255,255,255,0.45);
+      font-size: 0.8em;
+      line-height: 1.4;
+    }
+
+    /* ── Right panel / Form ── */
+    .right-panel {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px;
+      background: var(--surface);
+    }
+    .form-card {
+      width: 100%;
+      max-width: 420px;
+    }
+    .form-title {
+      font-size: 1.5em;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .form-subtitle {
+      font-size: 0.88em;
+      color: var(--text-secondary);
+      margin-bottom: 32px;
+    }
+    .form-subtitle a { color: var(--accent); text-decoration: none; }
+
+    .plan-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+    .plan-option {
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 10px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+      position: relative;
+    }
+    .plan-option input[type="radio"] {
+      position: absolute; opacity: 0; pointer-events: none;
+    }
+    .plan-option:has(input:checked) {
+      border-color: var(--accent);
+      background: rgba(99,102,241,0.04);
+    }
+    .plan-name {
+      font-size: 0.82em;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+    .plan-price {
+      font-size: 0.75em;
+      color: var(--text-secondary);
+    }
+    .plan-option:has(input:checked) .plan-name { color: var(--accent); }
+
+    .field { margin-bottom: 18px; }
+    .field label {
+      display: block;
+      font-size: 0.82em;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .field input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 7px;
+      font-size: 0.9em;
+      font-family: inherit;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .field input:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(99,102,241,0.1);
+    }
+    .field input.invalid {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 3px rgba(239,68,68,0.08);
+    }
+    /* BUG 3: error message element uses class "field-hint error-visible"
+       but JS targets getElementById('email-error') — wrong selector.
+       The email error div has id="email-error-text" so it's never found. */
+    .field-hint {
+      font-size: 0.75em;
+      color: var(--text-placeholder);
+      margin-top: 5px;
+    }
+    .field-hint.error { color: var(--danger); display: none; }
+    .field-hint.error.show { display: block; }
+
+    .strength-bar {
+      height: 3px;
+      background: var(--border);
+      border-radius: 2px;
+      margin-top: 6px;
+      overflow: hidden;
+    }
+    .strength-fill {
+      height: 100%;
+      border-radius: 2px;
+      transition: width 0.3s, background 0.3s;
+      width: 0%;
+    }
+    .strength-label {
+      font-size: 0.72em;
+      color: var(--text-placeholder);
+      margin-top: 4px;
+    }
+
+    .terms-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .terms-row input[type="checkbox"] {
+      margin-top: 2px; flex-shrink: 0; cursor: pointer;
+      accent-color: var(--accent);
+    }
+    .terms-row span {
+      font-size: 0.8em;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .terms-row a { color: var(--accent); text-decoration: none; }
+
+    .submit-btn {
+      width: 100%;
+      padding: 11px;
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 7px;
+      font-size: 0.92em;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .submit-btn:hover { background: var(--accent-hover); }
+    .submit-btn:disabled { background: #a5b4fc; cursor: not-allowed; }
+
+    .spinner {
+      width: 16px; height: 16px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+    .submit-btn.loading .spinner { display: block; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* BUG 3 target: this element would show success, but it's never reached */
+    .success-message {
+      display: none;
+      padding: 14px 18px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 8px;
+      color: #15803d;
+      font-size: 0.85em;
+      margin-top: 16px;
+    }
+
+    .divider {
+      text-align: center;
+      font-size: 0.78em;
+      color: var(--text-placeholder);
+      margin: 20px 0;
+      position: relative;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 42%;
+      height: 1px;
+      background: var(--border);
+    }
+    .divider::before { left: 0; }
+    .divider::after { right: 0; }
+
+    .social-btn {
+      width: 100%;
+      padding: 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 7px;
+      background: transparent;
+      font-size: 0.85em;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--text);
+      transition: background 0.15s;
+      margin-bottom: 10px;
+    }
+    .social-btn:hover { background: var(--bg); }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Nexus</div>
+  <div class="nav-links">
+    <a href="#">Product</a>
+    <a href="#">Pricing</a>
+    <a href="#">Docs</a>
+  </div>
+  <div class="nav-right">
+    <a href="#" class="nav-sign-in">Sign in</a>
+  </div>
+</nav>
+
+<div class="page">
+  <!-- Left -->
+  <div class="left-panel">
+    <div class="panel-eyebrow">Trusted by 50,000+ teams</div>
+    <h2 class="panel-heading">Build faster.<br/>Ship smarter.</h2>
+    <p class="panel-sub">
+      Nexus gives your team a single platform to plan, track,
+      and collaborate — from idea to deployment.
+    </p>
+    <div class="features">
+      <div class="feature">
+        <div class="feature-icon">🚀</div>
+        <div class="feature-text">
+          <strong>Instant setup</strong>
+          <span>Onboard your team in under 5 minutes</span>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🔗</div>
+        <div class="feature-text">
+          <strong>100+ integrations</strong>
+          <span>GitHub, Slack, Figma, Linear and more</span>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🔒</div>
+        <div class="feature-text">
+          <strong>Enterprise-grade security</strong>
+          <span>SOC 2 Type II, GDPR compliant</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right -->
+  <div class="right-panel">
+    <div class="form-card">
+      <h1 class="form-title">Create your account</h1>
+      <p class="form-subtitle">Already have one? <a href="#">Sign in</a></p>
+
+      <!-- Plan selection -->
+      <div class="plan-selector">
+        <label class="plan-option">
+          <input type="radio" name="plan" value="starter" checked />
+          <div class="plan-name">Starter</div>
+          <div class="plan-price">Free</div>
+        </label>
+        <label class="plan-option">
+          <input type="radio" name="plan" value="pro" />
+          <div class="plan-name">Pro</div>
+          <div class="plan-price">$12/mo</div>
+        </label>
+        <label class="plan-option">
+          <input type="radio" name="plan" value="enterprise" />
+          <div class="plan-name">Business</div>
+          <div class="plan-price">$49/mo</div>
+        </label>
+      </div>
+
+      <form id="signup-form" novalidate>
+        <div class="field">
+          <label for="email">Work email</label>
+          <input type="email" id="email" name="email"
+            placeholder="you@company.com" autocomplete="email" />
+          <!-- BUG 3: JS looks for getElementById('email-error') but the id here
+                      is 'email-error-text' — so errors are never displayed. -->
+          <div class="field-hint error" id="email-error-text">Please enter a valid work email address.</div>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password"
+            placeholder="Create a strong password" autocomplete="new-password"
+            oninput="checkStrength(this.value)" />
+          <div class="strength-bar"><div class="strength-fill" id="strength-fill"></div></div>
+          <div class="strength-label" id="strength-label">Use 8+ characters, one uppercase, one number</div>
+        </div>
+
+        <div class="field">
+          <label for="confirm">Confirm password</label>
+          <input type="password" id="confirm" name="confirm"
+            placeholder="Re-enter your password" autocomplete="new-password" />
+          <div class="field-hint error" id="confirm-error">Passwords do not match.</div>
+        </div>
+
+        <div class="terms-row">
+          <input type="checkbox" id="terms" />
+          <span>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></span>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submit-btn">
+          <div class="spinner" id="spinner"></div>
+          <span id="btn-label">Create account</span>
+        </button>
+
+        <div class="success-message" id="success-message">
+          🎉 Account created! Check your email to verify.
+        </div>
+      </form>
+
+      <div class="divider">or continue with</div>
+      <button class="social-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+        Continue with Google
+      </button>
+      <button class="social-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
+        Continue with GitHub
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ==========================================================
+  // Password strength (works correctly)
+  // ==========================================================
+  function checkStrength(val) {
+    const fill  = document.getElementById('strength-fill');
+    const label = document.getElementById('strength-label');
+
+    // BUG 4: Minimum check uses > 8 instead of >= 8.
+    //         A password with exactly 8 characters is wrongly rejected.
+    //         e.g. "Secret8!" (8 chars) — should pass, but gets "Weak".
+    const hasLength = val.length > 8;
+    const hasUpper  = /[A-Z]/.test(val);
+    const hasNumber = /[0-9]/.test(val);
+    const score     = [hasLength, hasUpper, hasNumber].filter(Boolean).length;
+
+    const levels = [
+      { width: '0%',   color: '#e2e8f0', text: 'Use 8+ characters, one uppercase, one number' },
+      { width: '33%',  color: '#ef4444', text: 'Weak — add uppercase letters and numbers' },
+      { width: '66%',  color: '#f59e0b', text: 'Fair — add more complexity' },
+      { width: '100%', color: '#22c55e', text: 'Strong password ✓' },
+    ];
+    const level = val.length === 0 ? levels[0] : levels[score];
+    fill.style.width    = level.width;
+    fill.style.background = level.color;
+    label.textContent   = level.text;
+    label.style.color   = val.length ? level.color : '';
+  }
+
+  // ==========================================================
+  // Form submission
+  // ==========================================================
+  document.getElementById('signup-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const email    = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const confirm  = document.getElementById('confirm').value;
+    const terms    = document.getElementById('terms').checked;
+
+    // Validate email
+    if (!email || !email.includes('@') || !email.includes('.')) {
+      document.getElementById('email').classList.add('invalid');
+      // BUG 3: ID mismatch — looks for 'email-error', but element id is 'email-error-text'.
+      //         Returns null, so .classList.add() throws:
+      //         TypeError: Cannot read properties of null (reading 'add')
+      //         The error message is never shown to the user.
+      document.getElementById('email-error').classList.add('show');
+      return;
+    }
+
+    // BUG 4: password.length > 8 rejects valid 8-character passwords
+    if (!password || password.length > 8 === false || !/[A-Z]/.test(password) || !/[0-9]/.test(password)) {
+      document.getElementById('password').classList.add('invalid');
+      return;
+    }
+
+    if (password !== confirm) {
+      document.getElementById('confirm').classList.add('invalid');
+      document.getElementById('confirm-error').classList.add('show');
+      return;
+    }
+
+    if (!terms) {
+      alert('Please accept the Terms of Service to continue.');
+      return;
+    }
+
+    // Start loading — button becomes disabled with spinner
+    startLoading();
+
+    // BUG 1: calls processSignup() which does not exist.
+    //         Should be handleSignup().
+    //         Throws: ReferenceError: processSignup is not defined
+    //         The catch block doesn't exist so loading never stops.
+    processSignup({ email, password, plan: getSelectedPlan() });
+  });
+
+  function handleSignup(data) {
+    // This is the correct function but it's never called.
+    // Simulates an async signup and shows success.
+    return new Promise((resolve) => {
+      setTimeout(() => {
+        stopLoading();
+        document.getElementById('success-message').style.display = 'block';
+        resolve({ ok: true });
+      }, 1500);
+    });
+  }
+
+  function startLoading() {
+    const btn    = document.getElementById('submit-btn');
+    const label  = document.getElementById('btn-label');
+    const spinner = document.getElementById('spinner');
+    btn.disabled   = true;
+    // BUG 2 (consequence): loading state is set here but stopLoading() is never
+    //         called because processSignup() throws before reaching it.
+    btn.classList.add('loading');
+    label.textContent = 'Creating your account…';
+    spinner.style.display = 'block';
+  }
+
+  function stopLoading() {
+    const btn     = document.getElementById('submit-btn');
+    const label   = document.getElementById('btn-label');
+    const spinner = document.getElementById('spinner');
+    btn.disabled   = false;
+    btn.classList.remove('loading');
+    label.textContent     = 'Create account';
+    spinner.style.display = 'none';
+  }
+
+  function getSelectedPlan() {
+    return document.querySelector('input[name="plan"]:checked')?.value ?? 'starter';
+  }
+</script>
+</body>
+</html>

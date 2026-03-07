@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Beacon — AI Is Rewriting How We Build Software</title>
+  <style>
+    :root {
+      --text: #1a202c;
+      --text-secondary: #718096;
+      --border: #e2e8f0;
+      --accent: #e53e3e;
+      --bg: #f7fafc;
+      --surface: #ffffff;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Georgia, 'Times New Roman', serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+
+    /* ── Header ── */
+    .site-header {
+      background: var(--surface);
+      border-bottom: 3px solid var(--text);
+      padding: 0 40px;
+    }
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .date-line { font-size: 0.75em; color: var(--text-secondary); font-family: sans-serif; }
+    .header-actions { display: flex; gap: 12px; align-items: center; }
+
+    /* BUG 2: Icon-only buttons — no aria-label, no visible text.
+              Screen readers announce "button" with no context. */
+    .icon-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      padding: 4px 6px;
+      color: var(--text);
+    }
+
+    .masthead {
+      text-align: center;
+      padding: 20px 0;
+    }
+    .site-name {
+      font-family: 'Georgia', serif;
+      font-size: 3.2em;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .site-tagline { font-size: 0.78em; color: var(--text-secondary); font-family: sans-serif; letter-spacing: 2px; text-transform: uppercase; margin-top: 4px; }
+
+    /* Nav */
+    .main-nav {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      border-top: 1px solid var(--border);
+    }
+    .main-nav a {
+      padding: 10px 18px;
+      font-family: sans-serif;
+      font-size: 0.78em;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text);
+      text-decoration: none;
+      border-right: 1px solid var(--border);
+      transition: background 0.15s;
+    }
+    .main-nav a:first-child { border-left: 1px solid var(--border); }
+    .main-nav a:hover { background: var(--bg); }
+
+    /* ── Article layout ── */
+    .layout {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 48px;
+    }
+
+    /* ── Article ── */
+    .article-section { font-size: 0.78em; font-family: sans-serif; color: var(--accent); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 12px; }
+
+    /* BUG 6: Heading hierarchy — h1 to h3, skipping h2.
+              Assistive technologies rely on sequential heading levels. */
+    h1.article-title {
+      font-size: 2.4em;
+      line-height: 1.15;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+    .article-deck {
+      font-size: 1.1em;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+
+    /* BUG: Low contrast byline — color #aaaaaa on white ≈ 2.32:1 ratio (fails 4.5:1) */
+    .byline {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .byline-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      flex-shrink: 0;
+    }
+    .byline-author { font-family: sans-serif; font-weight: 700; font-size: 0.88em; }
+    /* Low contrast: #aaaaaa on #ffffff = 2.32:1 — fails WCAG AA */
+    .byline-meta { color: #aaaaaa; font-size: 0.78em; font-family: sans-serif; }
+
+    .article-actions {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+    /* BUG 2: Icon buttons without accessible names */
+    .action-btn {
+      display: flex; align-items: center; gap: 6px;
+      padding: 7px 14px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: none;
+      cursor: pointer;
+      font-family: sans-serif;
+      font-size: 0.8em;
+      color: var(--text);
+      transition: background 0.15s;
+    }
+    .action-btn:hover { background: var(--bg); }
+
+    /* BUG 1: Hero image has no alt attribute */
+    .hero-img {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+      display: block;
+    }
+    .img-caption { font-size: 0.75em; color: var(--text-secondary); font-family: sans-serif; margin-bottom: 28px; }
+
+    .article-body p { margin-bottom: 20px; font-size: 1em; line-height: 1.75; }
+    .article-body p:first-child::first-letter {
+      font-size: 3.2em; font-weight: 900; float: left; line-height: 0.8;
+      margin: 6px 8px 0 0; color: var(--accent);
+    }
+
+    /* BUG 6: h3 used directly after h1 (no h2) */
+    .article-body h3 {
+      font-size: 1.35em;
+      font-weight: 800;
+      margin: 32px 0 14px;
+      line-height: 1.3;
+    }
+
+    blockquote {
+      border-left: 4px solid var(--accent);
+      margin: 28px 0;
+      padding: 4px 24px;
+      font-size: 1.15em;
+      font-style: italic;
+      color: var(--text-secondary);
+    }
+
+    /* BUG 1: Inline image also has no alt attribute */
+    .inline-img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      margin: 24px 0 8px;
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      display: block;
+    }
+
+    /* ── Comments ── */
+    .comments-section { margin-top: 48px; border-top: 2px solid var(--text); padding-top: 24px; }
+    .comments-title { font-size: 1.1em; font-weight: 800; margin-bottom: 20px; font-family: sans-serif; }
+    .comment { display: flex; gap: 12px; margin-bottom: 24px; }
+    .comment-avatar {
+      width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.8em; font-family: sans-serif; font-weight: 700; color: white;
+    }
+    .comment-body { flex: 1; }
+    .comment-author { font-size: 0.85em; font-weight: 700; font-family: sans-serif; margin-bottom: 2px; }
+    /* Low contrast: #b0b0b0 on white ≈ 2.07:1 */
+    .comment-meta { font-size: 0.72em; color: #b0b0b0; font-family: sans-serif; margin-bottom: 6px; }
+    .comment-text { font-size: 0.88em; line-height: 1.6; }
+
+    /* BUG 3: Interactive div without role="button", tabindex, or keyboard support */
+    .load-more-btn {
+      text-align: center;
+      padding: 14px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-family: sans-serif;
+      font-size: 0.85em;
+      color: var(--text-secondary);
+      margin-top: 16px;
+      transition: background 0.15s;
+    }
+    .load-more-btn:hover { background: var(--bg); }
+
+    /* ── Sidebar ── */
+    .sidebar {}
+    .sidebar-widget { margin-bottom: 36px; }
+    .widget-title {
+      font-size: 0.7em;
+      font-family: sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      border-bottom: 2px solid var(--text);
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+    }
+
+    /* BUG 5: Newsletter form — inputs without <label> elements */
+    .newsletter-form { display: flex; flex-direction: column; gap: 8px; }
+    .newsletter-form input {
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      font-family: sans-serif;
+      font-size: 0.85em;
+      outline: none;
+    }
+    .newsletter-form input:focus { border-color: var(--accent); }
+    .newsletter-form button {
+      padding: 9px;
+      background: var(--text);
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-family: sans-serif;
+      font-size: 0.82em;
+      font-weight: 600;
+    }
+
+    /* BUG: Low contrast sidebar text — #c0c0c0 on white ≈ 1.88:1 */
+    .trending-list { list-style: none; }
+    .trending-list li {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .trending-num {
+      font-size: 1.2em;
+      font-weight: 900;
+      color: #c0c0c0; /* BUG: low contrast */
+      font-family: sans-serif;
+      flex-shrink: 0;
+      line-height: 1;
+      margin-top: 2px;
+    }
+    .trending-title { font-size: 0.85em; font-weight: 700; line-height: 1.4; }
+    .trending-meta { font-size: 0.72em; color: #c0c0c0; font-family: sans-serif; margin-top: 2px; } /* also low contrast */
+
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      font-size: 0.75em;
+      font-family: sans-serif;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .tag:hover { background: var(--bg); }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-top">
+    <div class="date-line">Saturday, March 7, 2026 · Technology</div>
+    <div class="header-actions">
+      <!-- BUG 2: No aria-label — screen readers say "button" with no context -->
+      <button class="icon-btn">🔍</button>
+      <button class="icon-btn">🔔</button>
+      <button class="icon-btn">👤</button>
+    </div>
+  </div>
+  <div class="masthead">
+    <div class="site-name">The Beacon</div>
+    <div class="site-tagline">Illuminating the future of technology</div>
+  </div>
+  <nav class="main-nav" aria-label="main navigation">
+    <a href="#">Tech</a>
+    <a href="#">Science</a>
+    <a href="#">Business</a>
+    <a href="#">Design</a>
+    <a href="#">Culture</a>
+    <a href="#">Opinion</a>
+    <a href="#">Podcasts</a>
+  </nav>
+</header>
+
+<div class="layout">
+  <article>
+    <div class="article-section">Artificial Intelligence · 12 min read</div>
+
+    <!-- BUG 6: h1 followed directly by h3 — skips h2 -->
+    <h1 class="article-title">
+      AI Is Rewriting How We Build Software — And Developers Are Just Beginning to Notice
+    </h1>
+
+    <p class="article-deck">
+      A new generation of tools is giving AI agents full access to the browser,
+      the debugger, and the deployment pipeline. The question isn't whether to adopt them — it's how fast.
+    </p>
+
+    <div class="byline">
+      <div class="byline-avatar"></div>
+      <div>
+        <div class="byline-author">Sarah Chen</div>
+        <!-- BUG: Low contrast #aaaaaa on white bg -->
+        <div class="byline-meta">Senior Technology Correspondent · March 7, 2026 · 14 min read</div>
+      </div>
+    </div>
+
+    <div class="article-actions">
+      <!-- BUG 2: Buttons have emoji but no aria-label -->
+      <button class="action-btn">❤️ 2.4k</button>
+      <button class="action-btn">💬 184</button>
+      <button class="action-btn">↗️ Share</button>
+      <button class="action-btn">🔖</button>
+    </div>
+
+    <!-- BUG 1: img has no alt attribute -->
+    <img class="hero-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='380'%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23667eea'/%3E%3Cstop offset='.5' stop-color='%23764ba2'/%3E%3Cstop offset='1' stop-color='%23f093fb'/%3E%3C/linearGradient%3E%3Crect width='800' height='380' fill='url(%23g)'/%3E%3Ctext x='400' y='200' text-anchor='middle' fill='rgba(255,255,255,0.3)' font-size='80' font-family='sans-serif'%3E🤖%3C/text%3E%3C/svg%3E" />
+    <div class="img-caption">A developer using AI-assisted tooling to debug a production incident. Photo: Unsplash / Markus Spiske</div>
+
+    <div class="article-body">
+      <p>
+        Three years ago, the idea of an AI agent autonomously navigating a live browser,
+        inspecting its console logs, reading DOM state, and pushing fixes back to a codebase
+        would have seemed like science fiction. Today, it is a Tuesday afternoon for a growing
+        number of engineering teams.
+      </p>
+
+      <p>
+        The shift has been catalyzed by a quiet but powerful standard: the Chrome DevTools Protocol,
+        or CDP. Originally designed to power the DevTools panel built into every Chrome browser,
+        CDP has become the lingua franca between AI coding assistants and the living, breathing
+        web applications they are being asked to fix.
+      </p>
+
+      <!-- BUG 6: h3 directly after h1, no h2 in between -->
+      <h3>The Protocol That Unlocked the Browser</h3>
+
+      <p>
+        CDP exposes a rich set of commands for inspecting and controlling Chrome — reading
+        console output, intercepting network requests, taking screenshots, auditing accessibility
+        and performance. Until recently, these capabilities were the exclusive domain of
+        automated testing frameworks and browser DevTools engineers.
+      </p>
+
+      <blockquote>
+        "When you hand an AI agent a CDP connection, you're not just giving it a tool.
+        You're giving it eyes, ears, and hands inside your application."
+        <br/><br/>— Dani Akash, BrowserOS
+      </blockquote>
+
+      <!-- BUG 1: Second img also has no alt -->
+      <img class="inline-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='240'%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f093fb'/%3E%3Cstop offset='1' stop-color='%23f5576c'/%3E%3C/linearGradient%3E%3Crect width='800' height='240' fill='url(%23g)'/%3E%3Ctext x='400' y='130' text-anchor='middle' fill='rgba(255,255,255,0.25)' font-size='60' font-family='sans-serif'%3E💻%3C/text%3E%3C/svg%3E" />
+      <div class="img-caption">Chrome DevTools showing the CDP protocol messages exchanged with an AI agent in real time.</div>
+
+      <h3>From Autocomplete to Autonomy</h3>
+
+      <p>
+        The jump from code autocomplete to genuine browser autonomy required three things to
+        align: sufficiently capable language models, a standardized protocol for browser access,
+        and a framework for teaching agents how to use that protocol effectively.
+        The third piece — what practitioners call "skills" — has proven the most important.
+      </p>
+
+      <p>
+        A skill is, at its simplest, a prompt that tells an agent how to use a tool well.
+        Where an MCP server tells the agent what capabilities are available, a skill tells it
+        which capabilities to use, in what order, and what to watch out for. The difference
+        between an agent that occasionally gets lucky and one that reliably ships fixes
+        often comes down to the quality of its skills.
+      </p>
+
+      <h3>What This Means for the Next Generation of Developers</h3>
+
+      <p>
+        The implications reach beyond individual productivity. As AI agents take on more
+        of the rote work of web development — finding the offending element, tracing the
+        failed network call, identifying the accessibility violation — the role of the
+        developer shifts toward architecture, judgment, and taste.
+      </p>
+
+      <p>
+        That is not a comfortable shift for everyone. But for those who embrace it,
+        the tools available today are already extraordinary. And if the last three years
+        are any guide, they are only going to get more capable.
+      </p>
+    </div>
+
+    <!-- Comments -->
+    <section class="comments-section">
+      <div class="comments-title">184 Comments</div>
+
+      <div class="comment">
+        <div class="comment-avatar" style="background: linear-gradient(135deg,#667eea,#764ba2);">MK</div>
+        <div class="comment-body">
+          <div class="comment-author">Marcus K.</div>
+          <!-- BUG: low contrast meta text -->
+          <div class="comment-meta">2 hours ago · 47 likes</div>
+          <div class="comment-text">This is exactly what I've been waiting for. The combination of MCP + Skills is genuinely transformative. Our team went from 3-hour debugging sessions to 20-minute ones overnight.</div>
+        </div>
+      </div>
+
+      <div class="comment">
+        <div class="comment-avatar" style="background: linear-gradient(135deg,#f093fb,#f5576c);">AL</div>
+        <div class="comment-body">
+          <div class="comment-author">Aisha L.</div>
+          <div class="comment-meta">4 hours ago · 31 likes</div>
+          <div class="comment-text">Interesting perspective. I'd push back slightly on the "taste" framing though — I think what AI really amplifies is your existing architectural instincts, for better or worse.</div>
+        </div>
+      </div>
+
+      <!-- BUG 3: div used as button — no role="button", no tabindex, no keyboard event -->
+      <div class="load-more-btn" onclick="loadMoreComments()">
+        Show 182 more comments
+      </div>
+    </section>
+  </article>
+
+  <!-- Sidebar -->
+  <aside>
+    <div class="sidebar-widget">
+      <div class="widget-title">Newsletter</div>
+      <!-- BUG 5: inputs with no associated <label> elements -->
+      <div class="newsletter-form">
+        <input type="text" placeholder="First name" />
+        <input type="email" placeholder="Email address" />
+        <button>Subscribe to The Beacon</button>
+      </div>
+    </div>
+
+    <div class="sidebar-widget">
+      <div class="widget-title">Trending Now</div>
+      <ul class="trending-list">
+        <li>
+          <!-- BUG: low contrast trending numbers -->
+          <span class="trending-num">01</span>
+          <div>
+            <div class="trending-title">The Return of Desktop-First Design in an AI Era</div>
+            <div class="trending-meta">Tech · 8 min read</div>
+          </div>
+        </li>
+        <li>
+          <span class="trending-num">02</span>
+          <div>
+            <div class="trending-title">How GitHub Copilot Changed the Way Teams Review Code</div>
+            <div class="trending-meta">Development · 11 min read</div>
+          </div>
+        </li>
+        <li>
+          <span class="trending-num">03</span>
+          <div>
+            <div class="trending-title">WebAssembly Is Finally Having Its Moment</div>
+            <div class="trending-meta">Tech · 6 min read</div>
+          </div>
+        </li>
+        <li>
+          <span class="trending-num">04</span>
+          <div>
+            <div class="trending-title">The Quiet Decline of the Traditional Code Interview</div>
+            <div class="trending-meta">Culture · 9 min read</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="sidebar-widget">
+      <div class="widget-title">Topics</div>
+      <div class="tags">
+        <span class="tag">Artificial Intelligence</span>
+        <span class="tag">Chrome DevTools</span>
+        <span class="tag">Web Development</span>
+        <span class="tag">Accessibility</span>
+        <span class="tag">Performance</span>
+        <span class="tag">Browser APIs</span>
+        <span class="tag">Developer Tools</span>
+        <span class="tag">Automation</span>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<script>
+  function loadMoreComments() {
+    alert('Loading more comments… (this would paginate in production)');
+  }
+</script>
+</body>
+</html>
