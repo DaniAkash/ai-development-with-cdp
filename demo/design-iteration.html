@@ -1,358 +1,598 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>SpendTrack - Your Personal Expense Tracker!!!</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpendTrack — Expense Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:  #000000;
+      --white:  #ffffff;
+      --cream:  #F4EFE6;
+      --yellow: #FFE500;
+      --red:    #FF2B00;
+      --blue:   #0055FF;
+      --green:  #00C244;
+      --purple: #8800EE;
+      --orange: #FF8800;
+      --border: 3px solid #000;
+      --shadow: 5px 5px 0 #000;
+      --shadow-sm: 3px 3px 0 #000;
+      --font-display: 'Archivo Black', sans-serif;
+      --font-mono:    'DM Mono', monospace;
+    }
+
     body {
-      background-color: #c0c0c0;
-      font-family: "Comic Sans MS", "Comic Sans", cursive;
-      margin: 0;
-      padding: 10px;
+      background: var(--cream);
+      font-family: var(--font-mono);
+      color: var(--black);
+      min-height: 100vh;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    /* ── Header ── */
+    header {
+      border: var(--border);
+      box-shadow: var(--shadow);
+      background: var(--yellow);
+      padding: 18px 28px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+    }
+
+    .logo-sub {
+      font-family: var(--font-mono);
+      font-size: clamp(0.55rem, 1.2vw, 0.7rem);
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-top: 6px;
+      display: block;
+    }
+
+    .header-total { text-align: right; }
+
+    .header-total-label {
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.65;
+    }
+
+    .header-total-amount {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    /* ── Layout ── */
+    .layout {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .sidebar { display: flex; flex-direction: column; gap: 20px; }
+
+    /* ── Card ── */
+    .card {
+      border: var(--border);
+      box-shadow: var(--shadow);
+      background: var(--white);
+    }
+
+    .card-header {
+      border-bottom: var(--border);
+      padding: 13px 20px;
+      background: var(--black);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-header h2 {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .card-body { padding: 20px; }
+
+    /* ── Form ── */
+    .form-group { margin-bottom: 14px; }
+
+    .form-group label {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 5px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      border: var(--border);
+      padding: 10px 13px;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      background: var(--cream);
+      color: var(--black);
+      outline: none;
+      transition: box-shadow 0.08s, background 0.08s;
+      -webkit-appearance: none;
+      appearance: none;
+      border-radius: 0;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      box-shadow: var(--shadow-sm);
+      background: #fffbe6;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    /* ── Buttons ── */
+    .btn {
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      border: var(--border);
+      padding: 12px 18px;
+      cursor: pointer;
+      transition: transform 0.07s, box-shadow 0.07s;
+      box-shadow: var(--shadow-sm);
+      text-transform: uppercase;
+      width: 100%;
+      background: var(--yellow);
+      color: var(--black);
+      border-radius: 0;
+    }
+
+    .btn:hover  { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--black); }
+    .btn:active { transform: translate(2px,  2px);  box-shadow: 1px 1px 0 var(--black); }
+
+    .btn-red   { background: var(--red);   color: var(--white); }
+    .btn-green { background: var(--green); color: var(--white); }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    /* ── Category totals ── */
+    .cat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 0;
+      border-bottom: 2px solid var(--black);
+      font-size: 0.82rem;
+    }
+    .cat-row:last-child { border-bottom: none; }
+
+    .cat-name {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cat-swatch {
+      width: 11px;
+      height: 11px;
+      border: 2px solid var(--black);
+      flex-shrink: 0;
+    }
+
+    .cat-amt {
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+    }
+
+    .empty-note {
+      font-size: 0.78rem;
+      opacity: 0.45;
+      font-style: italic;
+      text-align: center;
+      padding: 6px 0;
+    }
+
+    /* ── Expense count badge ── */
+    .count-badge {
+      background: var(--yellow);
+      color: var(--black);
+      border: 2px solid var(--white);
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      padding: 2px 9px;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── Table ── */
+    .table-wrap { overflow-x: auto; }
+
+    table { width: 100%; border-collapse: collapse; }
+
+    thead th {
+      text-align: left;
+      padding: 9px 16px;
+      font-size: 0.62rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      border-bottom: var(--border);
+      background: var(--cream);
+      white-space: nowrap;
+    }
+
+    thead th:last-child { text-align: center; }
+
+    tbody tr { border-bottom: 2px solid #000; transition: background 0.08s; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: #fffbe6; }
+
+    tbody td { padding: 11px 16px; font-size: 0.82rem; vertical-align: middle; }
+
+    .td-date {
+      font-size: 0.72rem;
+      opacity: 0.6;
+      white-space: nowrap;
+    }
+
+    .td-desc { font-weight: 500; }
+
+    .cat-badge {
+      display: inline-block;
+      border: 2px solid var(--black);
+      padding: 2px 8px;
+      font-size: 0.67rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+
+    .td-amount {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .td-del { text-align: center; }
+
+    .del-btn {
+      border: 2px solid var(--black);
+      background: var(--red);
+      color: var(--white);
+      font-family: var(--font-display);
+      font-size: 0.65rem;
+      padding: 4px 9px;
+      cursor: pointer;
+      transition: transform 0.07s, box-shadow 0.07s;
+      box-shadow: 2px 2px 0 var(--black);
+      letter-spacing: 0.06em;
+      border-radius: 0;
+      text-transform: uppercase;
+    }
+    .del-btn:hover  { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--black); }
+    .del-btn:active { transform: translate(1px, 1px);   box-shadow: 0px 0px 0 var(--black); }
+
+    .no-expenses {
+      padding: 44px 20px;
+      text-align: center;
+      font-size: 0.82rem;
+      opacity: 0.4;
+      font-style: italic;
+    }
+
+    .actions-bar {
+      border-top: var(--border);
+      padding: 16px 20px;
+    }
+
+    /* ── Category colors ── */
+    .cat-food          { background: var(--yellow); color: #000; }
+    .cat-transport     { background: var(--green);  color: #fff; }
+    .cat-housing       { background: var(--blue);   color: #fff; }
+    .cat-entertainment { background: var(--purple); color: #fff; }
+    .cat-health        { background: var(--red);    color: #fff; }
+    .cat-shopping      { background: var(--orange); color: #000; }
+    .cat-other         { background: #ccc;          color: #000; }
+
+    /* ── Footer ── */
+    footer {
+      margin-top: 20px;
+      border: var(--border);
+      background: var(--black);
+      color: var(--white);
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      body { padding: 12px 16px 12px 12px; }
+      header { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .header-total { text-align: left; }
+      .form-row { grid-template-columns: 1fr; }
+      .btn-row  { grid-template-columns: 1fr; }
+      .td-date, thead th:first-child { display: none; }
+      footer { flex-direction: column; gap: 4px; text-align: center; }
+      header, .card { box-shadow: 4px 4px 0 var(--black); }
     }
   </style>
 </head>
-<body bgcolor="#c0c0c0" text="#000080" link="#ff0000" vlink="#800080">
+<body>
 
-  <center>
-    <table width="780" border="5" cellpadding="8" cellspacing="4"
-           bgcolor="#ffffff" bordercolor="#000080">
-      <tr bgcolor="#000080">
-        <td colspan="2">
-          <center>
-            <font face="Comic Sans MS" size="6" color="#ffff00">
-              <b>💰 SpendTrack 💰</b>
-            </font>
-            <br/>
-            <font face="Arial" size="2" color="#c0c0c0">
-              YOUR PERSONAL EXPENSE TRACKER - TRACK EVERY PENNY!!!
-            </font>
-          </center>
-        </td>
-      </tr>
+<header>
+  <div>
+    <div class="logo">SPEND<br>TRACK</div>
+    <span class="logo-sub">Personal Expense Tracker</span>
+  </div>
+  <div class="header-total">
+    <div class="header-total-label">Total Spent</div>
+    <div class="header-total-amount" id="grand-total">$0.00</div>
+  </div>
+</header>
 
-      <tr>
-        <td width="320" valign="top" bgcolor="#ffffcc">
-          <font face="Comic Sans MS" size="4" color="#ff0000">
-            <b><u>➕ ADD NEW EXPENSE</u></b>
-          </font>
-          <br/><br/>
+<div class="layout">
 
-          <table border="2" cellpadding="5" cellspacing="2" bgcolor="#ffffff" width="100%">
-            <tr bgcolor="#ccffcc">
-              <td colspan="2">
-                <font face="Arial" size="2" color="#000080"><b>Description:</b></font>
-                <br/>
-                <input type="text" id="desc" size="30"
-                  style="border: 3px inset #808080; background: #ffffcc; font-family: 'Comic Sans MS'; font-size: 13px; width: 95%;"
-                  placeholder="What did you spend on???" />
-              </td>
-            </tr>
-            <tr bgcolor="#ccffcc">
-              <td>
-                <font face="Arial" size="2" color="#000080"><b>Amount ($):</b></font>
-                <br/>
-                <input type="number" id="amount" min="0" step="0.01"
-                  style="border: 3px inset #808080; background: #ffffcc; font-family: 'Comic Sans MS'; font-size: 13px; width: 90px;" />
-              </td>
-              <td>
-                <font face="Arial" size="2" color="#000080"><b>Category:</b></font>
-                <br/>
-                <select id="category"
-                  style="border: 3px inset #808080; background: #ffffcc; font-family: 'Comic Sans MS'; font-size: 13px;">
-                  <option value="Food">🍔 Food</option>
-                  <option value="Transport">🚗 Transport</option>
-                  <option value="Housing">🏠 Housing</option>
-                  <option value="Entertainment">🎬 Entertainment</option>
-                  <option value="Health">💊 Health</option>
-                  <option value="Shopping">🛍️ Shopping</option>
-                  <option value="Other">❓ Other</option>
-                </select>
-              </td>
-            </tr>
-            <tr bgcolor="#ccffcc">
-              <td>
-                <font face="Arial" size="2" color="#000080"><b>Date:</b></font>
-                <br/>
-                <input type="date" id="date"
-                  style="border: 3px inset #808080; background: #ffffcc; font-family: 'Comic Sans MS'; font-size: 12px;" />
-              </td>
-              <td valign="bottom">
-                <input type="button" value="ADD EXPENSE!!!"
-                  onclick="addExpense()"
-                  style="background: #ff0000; color: #ffff00; font-family: 'Comic Sans MS'; font-size: 14px; font-weight: bold; border: 4px outset #800000; cursor: pointer; padding: 6px 12px; width: 100%;" />
-              </td>
-            </tr>
-          </table>
+  <!-- Sidebar -->
+  <aside class="sidebar">
 
-          <br/>
-
-          <table border="2" cellpadding="5" bgcolor="#ffcccc" width="100%">
-            <tr bgcolor="#ff6666">
-              <td>
-                <font face="Comic Sans MS" size="4" color="#ffffff"><b>📊 TOTALS BY CATEGORY</b></font>
-              </td>
-            </tr>
-            <tr>
-              <td>
-                <div id="category-totals">
-                  <font face="Arial" size="2" color="#808080"><i>No expenses yet...</i></font>
-                </div>
-              </td>
-            </tr>
-          </table>
-
-          <br/>
-
-          <table border="2" cellpadding="8" bgcolor="#ccccff" width="100%">
-            <tr bgcolor="#0000ff">
-              <td>
-                <font face="Comic Sans MS" size="4" color="#ffff00"><b>💵 GRAND TOTAL</b></font>
-              </td>
-            </tr>
-            <tr>
-              <td align="center">
-                <font face="Comic Sans MS" size="6" color="#ff0000" id="grand-total">
-                  <b>$0.00</b>
-                </font>
-                <br/>
-                <font face="Arial" size="1" color="#808080">Total expenses tracked</font>
-              </td>
-            </tr>
-          </table>
-
-        </td>
-
-        <td valign="top" bgcolor="#f0f0ff">
-          <font face="Comic Sans MS" size="4" color="#ff0000">
-            <b><u>📋 ALL EXPENSES</u></b>
-          </font>
-          &nbsp;&nbsp;
-          <font face="Arial" size="2" color="#808080">
-            (<span id="expense-count">0</span> total)
-          </font>
-          <br/><br/>
-
-          <table border="3" cellpadding="4" cellspacing="2" width="100%"
-                 id="expense-table" bgcolor="#ffffff">
-            <thead>
-              <tr bgcolor="#000080">
-                <th style="color:#ffff00; font-family: Arial; font-size:12px; white-space:nowrap;">DATE</th>
-                <th style="color:#ffff00; font-family: Arial; font-size:12px;">DESCRIPTION</th>
-                <th style="color:#ffff00; font-family: Arial; font-size:12px;">CATEGORY</th>
-                <th style="color:#ffff00; font-family: Arial; font-size:12px;">AMOUNT</th>
-                <th style="color:#ffff00; font-family: Arial; font-size:12px;">DELETE</th>
-              </tr>
-            </thead>
-            <tbody id="expense-rows">
-              <tr>
-                <td colspan="5">
-                  <center>
-                    <font face="Comic Sans MS" size="3" color="#808080">
-                      <i>No expenses added yet!!! Click "ADD EXPENSE!!!" to get started!!!</i>
-                    </font>
-                  </center>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-
-          <br/>
-
-          <center>
-            <input type="button" value="🗑️ CLEAR ALL EXPENSES!!!"
-              onclick="clearAll()"
-              style="background: #808080; color: #ffffff; font-family: 'Comic Sans MS'; font-size: 12px; border: 3px outset #404040; cursor: pointer; padding: 5px 10px;" />
-            &nbsp;&nbsp;
-            <input type="button" value="📥 EXPORT TO CSV"
-              onclick="exportCSV()"
-              style="background: #008000; color: #ffffff; font-family: 'Comic Sans MS'; font-size: 12px; border: 3px outset #004000; cursor: pointer; padding: 5px 10px;" />
-          </center>
-
-        </td>
-      </tr>
-
-      <tr bgcolor="#000080">
-        <td colspan="2" align="center">
-          <font face="Arial" size="1" color="#c0c0c0">
-            SpendTrack v1.0 &copy; 2004 All Rights Reserved | Made with &lt;3 and Microsoft FrontPage
-          </font>
-          <br/>
-          <font face="Arial" size="1" color="#808080">
-            Best viewed in Internet Explorer 6.0 at 800x600 resolution
-          </font>
-        </td>
-      </tr>
-    </table>
-  </center>
-
-  <script>
-    // Expense data — stored in memory
-    let expenses = [
-      { id: 1, desc: 'Grocery run', amount: 87.42, category: 'Food', date: '2026-03-01' },
-      { id: 2, desc: 'Monthly train pass', amount: 120.00, category: 'Transport', date: '2026-03-01' },
-      { id: 3, desc: 'Netflix + Spotify', amount: 28.98, category: 'Entertainment', date: '2026-03-02' },
-      { id: 4, desc: 'Coffee & lunch', amount: 24.50, category: 'Food', date: '2026-03-03' },
-      { id: 5, desc: 'Electricity bill', amount: 142.00, category: 'Housing', date: '2026-03-04' },
-    ];
-    let nextId = 6;
-
-    // ── Category colours for the table rows ──────────────────
-    const rowColors = {
-      Food: '#ffffee',
-      Transport: '#eeffee',
-      Housing: '#eeeeff',
-      Entertainment: '#ffeeff',
-      Health: '#efffff',
-      Shopping: '#fff0ee',
-      Other: '#f5f5f5',
-    };
-    const catColors = {
-      Food: '#ff6600',
-      Transport: '#009900',
-      Housing: '#0000cc',
-      Entertainment: '#cc00cc',
-      Health: '#006666',
-      Shopping: '#cc6600',
-      Other: '#666666',
-    };
-
-    function render() {
-      const tbody = document.getElementById('expense-rows');
-      tbody.innerHTML = '';
-
-      if (expenses.length === 0) {
-        tbody.innerHTML = `
-          <tr>
-            <td colspan="5">
-              <center>
-                <font face="Comic Sans MS" size="3" color="#808080">
-                  <i>No expenses added yet!!! Click "ADD EXPENSE!!!" to get started!!!</i>
-                </font>
-              </center>
-            </td>
-          </tr>`;
-        document.getElementById('expense-count').textContent = '0';
-        updateTotals();
-        return;
-      }
-
-      // Sort newest first
-      const sorted = [...expenses].sort((a, b) => b.date.localeCompare(a.date));
-      sorted.forEach((exp, i) => {
-        const bg = rowColors[exp.category] || '#ffffff';
-        const tr = document.createElement('tr');
-        tr.bgcolor = bg;
-        tr.innerHTML = `
-          <td align="center" style="white-space:nowrap;">
-            <font face="Arial" size="2">${formatDate(exp.date)}</font>
-          </td>
-          <td>
-            <font face="Arial" size="2"><b>${escapeHtml(exp.desc)}</b></font>
-          </td>
-          <td align="center">
-            <font face="Comic Sans MS" size="2" color="${catColors[exp.category] || '#000'}">
-              <b>${exp.category}</b>
-            </font>
-          </td>
-          <td align="right">
-            <font face="Arial" size="2" color="#cc0000"><b>$${exp.amount.toFixed(2)}</b></font>
-          </td>
-          <td align="center">
-            <input type="button" value="❌"
-              onclick="deleteExpense(${exp.id})"
-              style="background:#ff0000; color:#fff; border:2px outset #800000; cursor:pointer; font-size:12px; padding:2px 6px;" />
-          </td>
-        `;
-        tbody.appendChild(tr);
-      });
-
-      document.getElementById('expense-count').textContent = expenses.length;
-      updateTotals();
-    }
-
-    function updateTotals() {
-      const total = expenses.reduce((s, e) => s + e.amount, 0);
-      document.getElementById('grand-total').innerHTML = `<b>$${total.toFixed(2)}</b>`;
-
-      // Category breakdown
-      const cats = {};
-      expenses.forEach(e => {
-        cats[e.category] = (cats[e.category] || 0) + e.amount;
-      });
-
-      const div = document.getElementById('category-totals');
-      if (Object.keys(cats).length === 0) {
-        div.innerHTML = '<font face="Arial" size="2" color="#808080"><i>No expenses yet...</i></font>';
-        return;
-      }
-
-      div.innerHTML = Object.entries(cats)
-        .sort((a, b) => b[1] - a[1])
-        .map(([cat, amt]) => `
-          <div style="display:flex; justify-content:space-between; padding:3px 0; border-bottom:1px dotted #ccc;">
-            <font face="Arial" size="2" color="${catColors[cat] || '#000'}"><b>${cat}</b></font>
-            <font face="Arial" size="2" color="#cc0000"><b>$${amt.toFixed(2)}</b></font>
+    <!-- Add Expense -->
+    <div class="card">
+      <div class="card-header"><h2>+ Add Expense</h2></div>
+      <div class="card-body">
+        <div class="form-group">
+          <label for="desc">Description</label>
+          <input type="text" id="desc" placeholder="What did you spend on?" autocomplete="off" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="amount">Amount ($)</label>
+            <input type="number" id="amount" min="0" step="0.01" placeholder="0.00" />
           </div>
-        `).join('');
+          <div class="form-group">
+            <label for="date">Date</label>
+            <input type="date" id="date" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="category">Category</label>
+          <select id="category">
+            <option value="Food">Food</option>
+            <option value="Transport">Transport</option>
+            <option value="Housing">Housing</option>
+            <option value="Entertainment">Entertainment</option>
+            <option value="Health">Health</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <button class="btn" onclick="addExpense()">Add Expense &rarr;</button>
+      </div>
+    </div>
+
+    <!-- Category Totals -->
+    <div class="card">
+      <div class="card-header"><h2>By Category</h2></div>
+      <div class="card-body" id="category-totals">
+        <div class="empty-note">No expenses yet.</div>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- Main list -->
+  <main class="card">
+    <div class="card-header">
+      <h2>All Expenses</h2>
+      <span class="count-badge" id="expense-count">0</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Description</th>
+            <th>Category</th>
+            <th style="text-align:right;">Amount</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="expense-rows">
+          <tr><td colspan="5" class="no-expenses">No expenses yet. Add one using the form.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="actions-bar">
+      <div class="btn-row">
+        <button class="btn btn-red"   onclick="clearAll()">Clear All</button>
+        <button class="btn btn-green" onclick="exportCSV()">Export CSV &darr;</button>
+      </div>
+    </div>
+  </main>
+
+</div>
+
+<footer>
+  <span>SpendTrack v2.0</span>
+  <span>Track Every Penny</span>
+</footer>
+
+<script>
+  let expenses = [
+    { id: 1, desc: 'Grocery run',        amount: 87.42,  category: 'Food',          date: '2026-03-01' },
+    { id: 2, desc: 'Monthly train pass', amount: 120.00, category: 'Transport',      date: '2026-03-01' },
+    { id: 3, desc: 'Netflix + Spotify',  amount: 28.98,  category: 'Entertainment',  date: '2026-03-02' },
+    { id: 4, desc: 'Coffee & lunch',     amount: 24.50,  category: 'Food',           date: '2026-03-03' },
+    { id: 5, desc: 'Electricity bill',   amount: 142.00, category: 'Housing',        date: '2026-03-04' },
+  ];
+  let nextId = 6;
+
+  const catColors = {
+    Food:          { bg: '#FFE500', text: '#000', swatch: '#FFE500' },
+    Transport:     { bg: '#00C244', text: '#fff', swatch: '#00C244' },
+    Housing:       { bg: '#0055FF', text: '#fff', swatch: '#0055FF' },
+    Entertainment: { bg: '#8800EE', text: '#fff', swatch: '#8800EE' },
+    Health:        { bg: '#FF2B00', text: '#fff', swatch: '#FF2B00' },
+    Shopping:      { bg: '#FF8800', text: '#000', swatch: '#FF8800' },
+    Other:         { bg: '#cccccc', text: '#000', swatch: '#cccccc' },
+  };
+
+  function catClass(c) {
+    const map = { Food:'food', Transport:'transport', Housing:'housing', Entertainment:'entertainment', Health:'health', Shopping:'shopping', Other:'other' };
+    return 'cat-' + (map[c] || 'other');
+  }
+
+  function render() {
+    const tbody = document.getElementById('expense-rows');
+    tbody.innerHTML = '';
+
+    if (expenses.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="5" class="no-expenses">No expenses yet. Add one using the form.</td></tr>';
+      document.getElementById('expense-count').textContent = '0';
+      updateTotals();
+      return;
     }
 
-    function addExpense() {
-      const desc   = document.getElementById('desc').value.trim();
-      const amount = parseFloat(document.getElementById('amount').value);
-      const cat    = document.getElementById('category').value;
-      const date   = document.getElementById('date').value;
+    const sorted = [...expenses].sort((a, b) => b.date.localeCompare(a.date));
+    sorted.forEach(exp => {
+      const c = catColors[exp.category] || catColors.Other;
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td class="td-date">${formatDate(exp.date)}</td>
+        <td class="td-desc">${escapeHtml(exp.desc)}</td>
+        <td><span class="cat-badge ${catClass(exp.category)}">${exp.category}</span></td>
+        <td class="td-amount">$${exp.amount.toFixed(2)}</td>
+        <td class="td-del"><button class="del-btn" onclick="deleteExpense(${exp.id})">DEL</button></td>
+      `;
+      tbody.appendChild(tr);
+    });
 
-      if (!desc) { alert('Please enter a description!!!'); return; }
-      if (!amount || amount <= 0) { alert('Please enter a valid amount!!!'); return; }
-      if (!date) { alert('Please pick a date!!!'); return; }
+    document.getElementById('expense-count').textContent = expenses.length;
+    updateTotals();
+  }
 
-      expenses.push({ id: nextId++, desc, amount, category: cat, date });
+  function updateTotals() {
+    const total = expenses.reduce((s, e) => s + e.amount, 0);
+    document.getElementById('grand-total').textContent = '$' + total.toFixed(2);
 
-      document.getElementById('desc').value   = '';
-      document.getElementById('amount').value = '';
+    const cats = {};
+    expenses.forEach(e => { cats[e.category] = (cats[e.category] || 0) + e.amount; });
 
-      render();
+    const div = document.getElementById('category-totals');
+    if (Object.keys(cats).length === 0) {
+      div.innerHTML = '<div class="empty-note">No expenses yet.</div>';
+      return;
     }
 
-    function deleteExpense(id) {
-      if (!confirm('DELETE this expense??? Are you SURE???')) return;
-      expenses = expenses.filter(e => e.id !== id);
-      render();
-    }
+    div.innerHTML = Object.entries(cats)
+      .sort((a, b) => b[1] - a[1])
+      .map(([cat, amt]) => {
+        const c = catColors[cat] || catColors.Other;
+        return `
+          <div class="cat-row">
+            <span class="cat-name">
+              <span class="cat-swatch" style="background:${c.swatch};"></span>
+              ${cat}
+            </span>
+            <span class="cat-amt">$${amt.toFixed(2)}</span>
+          </div>`;
+      }).join('');
+  }
 
-    function clearAll() {
-      if (!confirm('DELETE ALL EXPENSES??? This cannot be undone!!!')) return;
-      expenses = [];
-      render();
-    }
+  function addExpense() {
+    const desc   = document.getElementById('desc').value.trim();
+    const amount = parseFloat(document.getElementById('amount').value);
+    const cat    = document.getElementById('category').value;
+    const date   = document.getElementById('date').value;
 
-    function exportCSV() {
-      if (expenses.length === 0) { alert('Nothing to export!!!'); return; }
-      const rows = [['Date', 'Description', 'Category', 'Amount']];
-      expenses.forEach(e => rows.push([e.date, e.desc, e.category, e.amount.toFixed(2)]));
-      const csv  = rows.map(r => r.map(v => `"${v}"`).join(',')).join('\n');
-      const blob = new Blob([csv], { type: 'text/csv' });
-      const url  = URL.createObjectURL(blob);
-      const a    = document.createElement('a');
-      a.href = url; a.download = 'expenses.csv'; a.click();
-      URL.revokeObjectURL(url);
-    }
+    if (!desc)              { alert('Please enter a description.'); return; }
+    if (!amount || amount <= 0) { alert('Please enter a valid amount.'); return; }
+    if (!date)              { alert('Please pick a date.'); return; }
 
-    function formatDate(d) {
-      const [y, m, day] = d.split('-');
-      return `${m}/${day}/${y}`;
-    }
-
-    function escapeHtml(s) {
-      return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-    }
-
-    // Set today's date as default
-    document.getElementById('date').value = new Date().toISOString().split('T')[0];
-
-    // Initial render
+    expenses.push({ id: nextId++, desc, amount, category: cat, date });
+    document.getElementById('desc').value   = '';
+    document.getElementById('amount').value = '';
     render();
-  </script>
+  }
+
+  function deleteExpense(id) {
+    if (!confirm('Delete this expense?')) return;
+    expenses = expenses.filter(e => e.id !== id);
+    render();
+  }
+
+  function clearAll() {
+    if (!confirm('Delete ALL expenses? This cannot be undone.')) return;
+    expenses = [];
+    render();
+  }
+
+  function exportCSV() {
+    if (expenses.length === 0) { alert('Nothing to export.'); return; }
+    const rows = [['Date', 'Description', 'Category', 'Amount']];
+    expenses.forEach(e => rows.push([e.date, e.desc, e.category, e.amount.toFixed(2)]));
+    const csv  = rows.map(r => r.map(v => `"${v}"`).join(',')).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv' });
+    const url  = URL.createObjectURL(blob);
+    const a    = document.createElement('a');
+    a.href = url; a.download = 'expenses.csv'; a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function formatDate(d) {
+    const [y, m, day] = d.split('-');
+    return `${m}/${day}/${y}`;
+  }
+
+  function escapeHtml(s) {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  document.getElementById('date').value = new Date().toISOString().split('T')[0];
+  render();
+</script>
 </body>
 </html>
